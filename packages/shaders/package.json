@@ -17,7 +17,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts src/aurora.ts src/plasma.ts src/grid.ts src/waves.ts src/nebula.ts src/gradient.ts src/ripple.ts src/kaleido.ts src/dither.ts src/beams.ts src/marble.ts src/field.ts src/voronoi.ts src/caustics.ts src/metaballs.ts src/starfield.ts src/halftone.ts src/contour.ts src/glitch.ts src/flowfield.ts src/silk.ts src/liquid.ts src/moire.ts src/prism.ts src/particles.ts src/styles.ts --format esm --dts --sourcemap --clean",
+    "build": "tsup src/index.ts src/aurora.ts src/plasma.ts src/grid.ts src/waves.ts src/nebula.ts src/gradient.ts src/ripple.ts src/kaleido.ts src/dither.ts src/beams.ts src/marble.ts src/field.ts src/voronoi.ts src/caustics.ts src/metaballs.ts src/starfield.ts src/halftone.ts src/contour.ts src/glitch.ts src/flowfield.ts src/silk.ts src/liquid.ts src/moire.ts src/prism.ts src/particles.ts src/spiral.ts src/styles.ts --format esm --dts --sourcemap --clean",
     "typecheck": "tsc -p tsconfig.json",
     "prepack": "pnpm build"
   },
