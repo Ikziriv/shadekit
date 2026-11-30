@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** Preset name from the styles registry, e.g. "aurora-ember". */
+  style: string;
+  /** CSS height of the demo frame. */
+  height?: string;
+}
+const { style, height = '18rem' } = Astro.props;
+---
+<div class="sk-demo" style={`height:${height}`}>
+  <sk-shader style={style}></sk-shader>
+</div>
+
+<script>
+  import { defineShaderElement } from '@shadekit/element';
+  import {
+    aurora, plasma, grid, waves, nebula, gradient,
+    ripple, kaleido, dither, beams, marble, field,
+    voronoi, caustics, metaballs, starfield, halftone,
+    contour, glitch, flowfield,
+  } from '@shadekit/shaders';
+  import { styles } from '@shadekit/shaders/styles';
+  import type { ShaderDefinition } from '@shadekit/core';
+
+  const shaderDefs: Record<string, ShaderDefinition> = {
+    aurora, plasma, grid, waves, nebula, gradient,
+    ripple, kaleido, dither, beams, marble, field,
+    voronoi, caustics, metaballs, starfield, halftone,
+    contour, glitch, flowfield,
+  };
+  defineShaderElement(shaderDefs, { styles });
+</script>
+
+<style>
+  .sk-demo {
+    position: relative;
+    margin-top: 1rem;
+    border: 1px solid var(--sl-color-gray-6, #27272a);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .sk-demo sk-shader {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

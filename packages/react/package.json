@@ -1,0 +1,49 @@
+{
+  "name": "@shadekit/react",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@shadekit/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "description": "React <Shader> component for @shadekit — uniforms as props",
+  "keywords": [
+    "react",
+    "shader",
+    "webgpu",
+    "webgl",
+    "component"
+  ],
+  "license": "MIT",
+  "author": "Rizky Ivan Darmawan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ikziriv/shadekit.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

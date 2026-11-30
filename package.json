@@ -1,0 +1,24 @@
+{
+  "name": "shadekit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.18.1",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "predev": "pnpm -r --filter \"./packages/*\" build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --filter \"./packages/*\" build && vitest run",
+    "lint:pkg": "pnpm --filter \"./packages/*\" -r exec publint",
+    "check:types": "pnpm --filter \"./packages/*\" -r exec attw --pack --profile esm-only",
+    "dev": "pnpm --filter site dev"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/web": "^0.0.166",
+    "@webgpu/types": "0.1.54",
+    "publint": "0.3.25",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

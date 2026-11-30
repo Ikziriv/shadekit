@@ -1,0 +1,44 @@
+{
+  "name": "@shadekit/core",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "description": "Framework-agnostic GPU shader engine — WebGPU-first with WebGL2 fallback",
+  "keywords": [
+    "webgpu",
+    "webgl",
+    "shader",
+    "glsl",
+    "wgsl",
+    "animation",
+    "canvas"
+  ],
+  "license": "MIT",
+  "author": "Rizky Ivan Darmawan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ikziriv/shadekit.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
