@@ -1,0 +1,38 @@
+# shadekit
+
+Composable GPU shader animations for every framework. WebGPU-first with a
+WebGL2 fallback, one framework-agnostic engine, thin wrappers everywhere.
+
+```
+packages/
+  core      @shadekit/core     — device pool, ticker, ShaderInstance, uniform schema
+  shaders   @shadekit/shaders  — one file per effect (WGSL + GLSL), tree-shakable
+  element   @shadekit/element  — <sk-shader> custom element (Astro, plain HTML, any fw)
+  react     @shadekit/react    — <Shader> component
+apps/
+  site                       — Astro showcase (Cloudflare Workers)
+```
+
+## Develop
+
+```sh
+pnpm install
+pnpm build        # build all packages (site dev needs dist/)
+pnpm dev          # astro dev server
+pnpm test         # unit tests
+pnpm typecheck
+```
+
+## Engine guarantees
+
+- One `GPUDevice` and one `requestAnimationFrame` loop per page.
+- Absolute `performance.now()` seconds to the shader; clamped `dt` for
+  pointer damping (`1 - exp(-10·dt)`) — identical speed at 60/120/144Hz.
+- DPR capped (default 2) with automatic step-down when frames miss budget.
+- Shared `IntersectionObserver` pauses off-screen canvases;
+  `prefers-reduced-motion` renders one static frame; static shaders draw once.
+- Interaction builtins beyond `mouse`: `pointer` (velocity, hover,
+  pressed), `pulse` (press position + decaying ring), and `scroll`
+  (viewport progress + velocity, opt-in per shader).
+- Uniforms are one vec4 slot per field — identical packing on WebGPU and
+  WebGL2, single `writeBuffer`/`uniform4fv` upload per frame.

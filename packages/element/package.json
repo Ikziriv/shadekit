@@ -1,0 +1,45 @@
+{
+  "name": "@shadekit/element",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@shadekit/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "description": "<sk-shader> custom element for @shadekit — runs in Astro, plain HTML, any framework",
+  "keywords": [
+    "web-component",
+    "custom-element",
+    "shader",
+    "astro",
+    "webgpu"
+  ],
+  "license": "MIT",
+  "author": "Rizky Ivan Darmawan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ikziriv/shadekit.git",
+    "directory": "packages/element"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

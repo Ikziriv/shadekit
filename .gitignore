@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+.wrangler/
+.dev.vars
+.env
+.env.*

@@ -1,0 +1,101 @@
+---
+title: Shader catalog
+description: All 20 engines, their uniforms, and preset counts.
+sidebar:
+  order: 2
+---
+
+Every engine below is one `ShaderDefinition` file in
+`@shadekit/shaders` — import per file for tree-shaking, or browse the
+live versions on the [showcase](/#effects).
+
+`(1)`/`(3)` after a uniform is its component count — scalars read `.x`,
+colors read `.xyz`. See [Uniform reference](/docs/reference/uniforms/).
+
+### `aurora`
+
+Uniforms: `speed` (1), `intensity` (1), `colors` (3) — 9 presets
+
+### `plasma`
+
+Uniforms: `speed` (1), `scale` (1), `saturation` (1), `tint` (3) — 10 presets
+
+### `grid`
+
+Uniforms: `speed` (1), `density` (1), `radius` (1), `color` (3) — 10 presets
+
+### `waves`
+
+Uniforms: `speed` (1), `color` (3) — 8 presets
+
+### `nebula`
+
+Uniforms: `speed` (1), `scale` (1), `tint` (3) — 9 presets
+
+### `gradient`
+
+Uniforms: `speed` (1), `spread` (1), `colorA` (3), `colorB` (3), `colorC` (3) — 9 presets
+
+### `ripple`
+
+Uniforms: `speed` (1), `frequency` (1), `color` (3) — 8 presets
+
+### `kaleido`
+
+Uniforms: `speed` (1), `segments` (1), `color` (3) — 8 presets
+
+### `dither`
+
+Uniforms: `speed` (1), `pixels` (1), `colorA` (3), `colorB` (3) — 8 presets
+
+### `beams`
+
+Uniforms: `speed` (1), `rays` (1), `color` (3) — 8 presets
+
+### `marble`
+
+Uniforms: `speed` (1), `scale` (1), `color` (3) — 8 presets
+
+### `field`
+
+Uniforms: `speed` (1), `color` (3) — 8 presets
+
+### `voronoi`
+
+Uniforms: `speed` (1), `scale` (1), `color` (3) — 10 presets
+
+### `caustics`
+
+Uniforms: `speed` (1), `scale` (1), `color` (3) — 10 presets
+
+### `metaballs`
+
+Uniforms: `speed` (1), `size` (1), `color` (3) — 9 presets
+
+### `starfield`
+
+Uniforms: `speed` (1), `density` (1), `color` (3) — 9 presets
+
+### `halftone`
+
+Uniforms: `speed` (1), `density` (1), `color` (3) — 9 presets
+
+### `contour`
+
+Uniforms: `speed` (1), `scale` (1), `lines` (1), `color` (3) — 9 presets
+
+### `glitch`
+
+Uniforms: `speed` (1), `intensity` (1), `scale` (1), `color` (3) — 10 presets
+
+### `flowfield`
+
+Uniforms: `speed` (1), `scale` (1), `color` (3) — 10 presets
+
+
+
+## Collections
+
+`styleCollections` curates 52 of the 179 presets into four featured
+groups — `mono`, `ember`, `abyss`, `neon` — the same sets powering the
+showcase filters.

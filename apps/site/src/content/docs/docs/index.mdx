@@ -1,0 +1,41 @@
+---
+title: Introduction
+description: Composable GPU shader animations for every framework — WebGPU-first with a WebGL2 fallback.
+---
+
+import ShaderDemo from '../../../components/docs/ShaderDemo.astro';
+
+shadekit is a small, composable shader engine: one framework-agnostic
+core, one file per effect, thin wrappers for React and a
+`<sk-shader>` custom element that runs anywhere — including this page.
+
+<ShaderDemo style="aurora-ember" />
+
+## The packages
+
+| Package | What it is |
+| --- | --- |
+| `@shadekit/core` | Device pool, ticker, `ShaderInstance`, uniform schema |
+| `@shadekit/shaders` | 20 effect engines (WGSL + GLSL), 179 named presets — tree-shakable |
+| `@shadekit/element` | `<sk-shader>` custom element for Astro, plain HTML, any framework |
+| `@shadekit/react` | `<Shader>` component |
+
+## Engine guarantees
+
+- One `GPUDevice` and one `requestAnimationFrame` loop per page.
+- Absolute `performance.now()` seconds to the shader; clamped `dt` for
+  pointer damping — identical speed at 60/120/144Hz.
+- DPR capped (default 2) with automatic step-down when frames miss budget.
+- A shared `IntersectionObserver` pauses off-screen canvases;
+  `prefers-reduced-motion` renders one static frame.
+- Interaction builtins beyond `mouse`: `pointer` (velocity, hover,
+  pressed), `pulse` (press position + decaying ring), and `scroll`
+  (viewport progress + velocity).
+- Uniforms are one `vec4` slot per field — identical packing on WebGPU
+  and WebGL2, a single upload per frame.
+
+## Where to next
+
+- [Install the packages](/docs/guides/installation/) — pick your entry point.
+- [Quick start](/docs/guides/quick-start/) — a running shader in three steps.
+- [Shader catalog](/docs/reference/shader-catalog/) — every engine and its uniforms.

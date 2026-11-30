@@ -1,0 +1,686 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="en" class="dark" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>shadekit — shader animations for every framework · Ikziriv</title>
+    <meta
+      name="description"
+      content="A tiny, composable shader engine for WebGPU with a WebGL2 fallback. One core, thin wrappers for React, Vue, Svelte, Solid, Qwik and Astro."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"><span class="cursor-text">Open</span></div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a class="brand" href="/" aria-label="shadekit — home">
+            <svg class="brand-mark" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4.5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
+              <path d="M4 10.5c1.6-3.4 3.1-3.4 4.7 0s3.1 3.4 4.7 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            shadekit
+          </a>
+          <a class="by" href="https://ikziriv.com" rel="external">by Ikziriv</a>
+        </div>
+        <div class="nav-links">
+          <a href="#effects" data-spy="effects">Effects</a>
+          <a href="#use" data-spy="use">Use it</a>
+          <a href="#engine" data-spy="engine">Engine</a>
+          <a href="/docs">Docs</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a class="nav-cta" href="https://github.com/shadekit/shadekit" rel="external">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="marquee nav-marquee">
+        <div class="marquee-track">
+          <a class="marquee-item" href="#use"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
+          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong>179 styles · 20 engines</strong> shipped</a>
+          <a class="marquee-item" href="https://ikziriv.com/labs"><span class="marquee-dot"></span>From the <strong>Ikziriv labs</strong> workbench</a>
+          <a class="marquee-item" href="#engine"><span class="marquee-dot"></span>Frame-rate independent — <strong>60–144Hz verified</strong></a>
+          <a class="marquee-item" href="#use"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
+          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong>179 styles · 20 engines</strong> shipped</a>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong>179 styles · 20 engines</strong> shipped</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>From the <strong>Ikziriv labs</strong> workbench</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>Frame-rate independent — <strong>60–144Hz verified</strong></a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong>179 styles · 20 engines</strong> shipped</a>
+        </div>
+      </div>
+
+    <section class="hero">
+      <sk-shader style="aurora-mono" id="hero-shader"></sk-shader>
+      <div class="hero-veil"></div>
+      <div class="hero-content">
+        <div class="eyebrow" data-enter><span>Open-source engine · ID · 01</span></div>
+        <h1 data-enter="1">
+          Shader anim<em>ations.</em>
+          <span class="line2">Any framework.</span>
+        </h1>
+        <p class="hero-sub" data-enter="2">
+          One framework-agnostic engine, one file per effect, thin wrappers
+          everywhere. Tree-shakable, pointer-aware, and gentle on batteries.
+        </p>
+        <div class="hero-actions" data-enter="3">
+          <a class="btn btn-solid" href="#use">
+            Get started
+            <span class="arrow">↗</span>
+          </a>
+          <div class="install">
+            <span class="pm">$</span>
+            <code id="install-cmd">npm i @shadekit/core @shadekit/shaders</code>
+            <button class="copy-btn" id="copy-install">copy</button>
+          </div>
+        </div>
+      </div>
+      <button class="hero-shuffle" id="hero-shuffle" type="button">
+        <span class="hero-shuffle-dot"></span>
+        <span id="hero-style-name">aurora-mono</span>
+        <span class="hero-shuffle-hint">shuffle</span>
+      </button>
+      <div class="scroll-hint">Scroll to explore</div>
+    </section>
+
+    <div class="controls" id="controls">
+      <label>
+        speed
+        <input id="ctl-speed" type="range" min="0" max="1.5" step="0.01" value="0.35" />
+      </label>
+      <label>
+        intensity
+        <input id="ctl-intensity" type="range" min="0" max="2.5" step="0.01" value="1" />
+      </label>
+      <span class="hint">live uniforms — no re-render, one GPU write</span>
+    </div>
+
+    <section class="section" id="effects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span><b>01</b> — Library</span></div>
+          <h2>179 styles. <span class="mute">20 engines.</span></h2>
+          <p>
+            Every style is a named preset — an engine plus a tuned uniform
+            set, post-FX included. Browse by mood, then open any card for
+            the live detail view: sliders, grading, and a copy-ready snippet.
+          </p>
+        </div>
+        <div class="lib-filters" id="lib-filters">
+          <span id="lib-count"></span>
+        </div>
+        <div class="lib-grid" id="lib-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="use">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span><b>02</b> — Integration</span></div>
+          <h2>Same shader. <span class="mute">Your framework.</span></h2>
+          <p>
+            Wrappers are ~40 lines each: a canvas, a mount, prop changes
+            piped straight to <code>updateUniforms()</code>. Or skip wrappers
+            entirely — the <code>&lt;sk-shader&gt;</code> element runs
+            anywhere HTML does.
+          </p>
+        </div>
+        <div class="frameworks" id="fw-tabs">
+          <button class="fw-tab" data-fw="react" data-active>React</button>
+          <button class="fw-tab" data-fw="svelte">Svelte</button>
+          <button class="fw-tab" data-fw="vue">Vue</button>
+          <button class="fw-tab" data-fw="solid">Solid</button>
+          <button class="fw-tab" data-fw="astro">Astro / HTML</button>
+        </div>
+        <div class="code-panel">
+          <div class="code-head">
+            <span class="code-lang" id="fw-lang">react</span>
+            <button class="copy-btn" id="fw-copy">copy</button>
+          </div>
+          <pre id="fw-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="engine">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span><b>03</b> — Engine</span></div>
+          <h2>Built to respect <span class="mute">the frame budget.</span></h2>
+          <p>
+            Smoothness is decided on the CPU side, not in the shader.
+            The core handles it so wrappers never think about it.
+          </p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="num">01</span>
+            <h3>Two backends, one API</h3>
+            <p>Shared GPUDevice, shared pipeline cache, automatic fallback where WebGPU isn't there yet.</p>
+          </div>
+          <div class="feature">
+            <span class="num">02</span>
+            <h3>Frame-rate independent</h3>
+            <p>Absolute seconds to the shader, clamped dt for damping — 60Hz and 144Hz look identical.</p>
+          </div>
+          <div class="feature">
+            <span class="num">03</span>
+            <h3>Self-tuning resolution</h3>
+            <p>DPR capped at 2, then stepped down automatically when frames keep missing the budget.</p>
+          </div>
+          <div class="feature">
+            <span class="num">04</span>
+            <h3>Pauses what you can't see</h3>
+            <p>One IntersectionObserver for every canvas, reduced-motion aware, static shaders draw once.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee footer-marquee" id="styles-marquee"></div>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span class="footer-brand">© 2026 <b>shadekit</b> — an Ikziriv project</span>
+        <div class="footer-links">
+          <a href="https://ikziriv.com">ikziriv.com</a>
+          <a href="https://ikziriv.com/labs">Labs</a>
+          <a href="https://ikziriv.com/case-studies">Case Studies</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sk-overlay" id="sk-overlay" hidden>
+      <div class="sk-overlay-backdrop" id="sk-backdrop"></div>
+      <div class="sk-panel" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+        <div class="sk-canvas" id="detail-canvas-wrap"></div>
+        <aside class="sk-rail">
+          <div class="sk-rail-head">
+            <div>
+              <div class="eyebrow"><span>Style</span></div>
+              <h3 id="detail-name"></h3>
+              <div class="sk-chips"><span class="chip" id="detail-engine"></span></div>
+            </div>
+            <button class="sk-close" id="detail-close" aria-label="Close">✕</button>
+          </div>
+          <div class="sk-sliders" id="detail-sliders"><h4>Uniforms</h4></div>
+          <div class="sk-sliders" id="detail-fx"><h4>Post FX</h4></div>
+          <div class="sk-sliders" id="detail-fx2"><h4>Grade</h4></div>
+          <div class="frameworks sk-tabs" id="detail-tabs">
+            <button class="fw-tab" data-fw="html" data-active>HTML</button>
+            <button class="fw-tab" data-fw="react">React</button>
+            <button class="fw-tab" data-fw="svelte">Svelte</button>
+            <button class="copy-btn" id="detail-copy">copy</button>
+          </div>
+          <div class="code-panel sk-code"><pre id="detail-code"></pre></div>
+          <div class="sk-nav">
+            <button id="detail-prev">← prev</button>
+            <button id="detail-hero">set hero ↑</button>
+            <button id="detail-next">next →</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      import Lenis from 'lenis';
+      import { defineShaderElement } from '@shadekit/element';
+      import {
+        aurora, plasma, grid, waves, nebula, gradient,
+        ripple, kaleido, dither, beams, marble, field,
+        voronoi, caustics, metaballs, starfield, halftone,
+        contour, glitch, flowfield,
+        styleNames, styleCount, styleCollections,
+      } from '@shadekit/shaders';
+      import { styles } from '@shadekit/shaders/styles';
+      import type { ShaderDefinition, UniformValue } from '@shadekit/core';
+
+      const shaderDefs: Record<string, ShaderDefinition> = {
+        aurora, plasma, grid, waves, nebula, gradient,
+        ripple, kaleido, dither, beams, marble, field,
+        voronoi, caustics, metaballs, starfield, halftone,
+        contour, glitch, flowfield,
+      };
+      defineShaderElement(shaderDefs, { styles });
+
+      // cursor binder — shared so dynamically added cards get hover states
+      let bindCursor: (root: ParentNode) => void = () => {};
+
+      // styles marquee — streams every preset name
+      const marquee = document.getElementById('styles-marquee');
+      if (marquee) {
+        for (let t = 0; t < 2; t++) {
+          const track = document.createElement('div');
+          track.className = 'marquee-track';
+          if (t === 1) track.setAttribute('aria-hidden', 'true');
+          for (const name of styleNames) {
+            const item = document.createElement('a');
+            item.className = 'marquee-item';
+            if (t === 1) item.tabIndex = -1;
+            item.innerHTML = `<span class="marquee-dot"></span>${name}`;
+            track.appendChild(item);
+          }
+          marquee.appendChild(track);
+        }
+      }
+
+      // lenis smooth scroll — same as ikziriv.com
+      const lenis = new Lenis({ lerp: 0.1 });
+      const raf = (t: number) => {
+        lenis.raf(t);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+      document.documentElement.classList.add('lenis', 'lenis-smooth');
+
+      // nav — condense once the page scrolls, highlight the section in view
+      const nav = document.getElementById('nav');
+      const setScrolled = () => nav?.toggleAttribute('data-scrolled', scrollY > 24);
+      addEventListener('scroll', setScrolled, { passive: true });
+      setScrolled();
+
+      const spyLinks = document.querySelectorAll<HTMLElement>('.nav-links a[data-spy]');
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            spyLinks.forEach((l) => l.toggleAttribute('data-active', l.dataset.spy === en.target.id));
+          }
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      ['effects', 'use', 'engine'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+      });
+
+      // custom cursor — dot + ring, expands on interactive elements
+      const fine = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fine) {
+        const dot = document.getElementById('cursor-dot')!;
+        const ring = document.getElementById('cursor-ring')!;
+        let x = -100, y = -100, rx = -100, ry = -100;
+        addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
+        (function cursorFrame() {
+          rx += (x - rx) * 0.16;
+          ry += (y - ry) * 0.16;
+          dot.style.transform = `translate(${x}px,${y}px)`;
+          ring.style.transform = `translate(${rx}px,${ry}px)`;
+          requestAnimationFrame(cursorFrame);
+        })();
+        bindCursor = (root: ParentNode) => {
+          root.querySelectorAll('a, button, input, .card, .lib-card').forEach((el) => {
+            el.addEventListener('pointerenter', () => ring.classList.add('hover'));
+            el.addEventListener('pointerleave', () => ring.classList.remove('hover'));
+          });
+        };
+        bindCursor(document);
+      }
+
+      // copy install command
+      document.getElementById('copy-install')?.addEventListener('click', async (e) => {
+        const cmd = document.getElementById('install-cmd')?.textContent ?? '';
+        await navigator.clipboard.writeText(cmd);
+        (e.target as HTMLElement).textContent = 'copied';
+        setTimeout(() => ((e.target as HTMLElement).textContent = 'copy'), 1500);
+      });
+
+      // live uniform controls → hero shader
+      const hero = document.getElementById('hero-shader') as HTMLElement & {
+        instance?: {
+          ready: Promise<unknown>;
+          updateUniforms(u: Record<string, UniformValue>): void;
+        };
+      };
+      const wire = (id: string, key: string) =>
+        document.getElementById(id)?.addEventListener('input', (e) => {
+          hero.instance?.updateUniforms({ [key]: Number((e.target as HTMLInputElement).value) });
+        });
+      wire('ctl-speed', 'speed');
+      wire('ctl-intensity', 'intensity');
+
+      // hero — click anywhere to cycle the mono deck, fading through the veil
+      const heroDeck = styleCollections.mono;
+      let heroStyle = hero?.getAttribute('style') ?? '';
+      let heroIdx = Math.max(0, heroDeck.indexOf(heroStyle));
+      const styleLabel = document.getElementById('hero-style-name');
+      const markHeroCard = () =>
+        libGrid?.querySelectorAll<HTMLElement>('.lib-card').forEach((c) =>
+          c.toggleAttribute('data-hero', c.dataset.style === heroStyle));
+      // tuned uniforms are applied post-ready via updateUniforms — transient,
+      // so the next style swap falls back to the preset, not stale attributes
+      const setHeroStyle = async (name: string, uni?: Record<string, UniformValue>) => {
+        if (!hero) return;
+        heroStyle = name;
+        const di = heroDeck.indexOf(name);
+        if (di >= 0) heroIdx = di;
+        hero.setAttribute('data-swap', '');
+        hero.setAttribute('style', name);
+        if (styleLabel) styleLabel.textContent = name;
+        markHeroCard();
+        try {
+          await hero.instance?.ready;
+          if (uni) hero.instance?.updateUniforms(uni);
+        } catch {
+          /* instance.onError already reported it — still fade back in */
+        }
+        requestAnimationFrame(() => hero.removeAttribute('data-swap'));
+      };
+      const nextHeroStyle = () =>
+        setHeroStyle(heroDeck[(heroIdx + 1) % heroDeck.length]);
+      document.getElementById('hero-shuffle')?.addEventListener('click', nextHeroStyle);
+      document.querySelector('.hero')?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a, button, input')) return;
+        nextHeroStyle();
+      });
+
+      // framework snippet tabs
+      const snippets: Record<string, string> = {
+        react: `<span class="c">// React — reactive props map to uniforms</span>
+<span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/react';
+<span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+
+<span class="s">export function</span> Hero() {
+  <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
+}`,
+        svelte: `<span class="c">&lt;!-- Svelte — one component, uniforms as props --&gt;</span>
+&lt;script&gt;
+  <span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/svelte';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+&lt;/script&gt;
+
+&lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;`,
+        vue: `<span class="c">&lt;!-- Vue --&gt;</span>
+&lt;script setup&gt;
+  <span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/vue';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;Shader :shader="aurora" :uniforms="{ speed: 0.4 }" /&gt;
+&lt;/template&gt;`,
+        solid: `<span class="c">// Solid — fine-grained, zero re-render cost</span>
+<span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/solid';
+<span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+
+<span class="s">export function</span> Hero() {
+  <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
+}`,
+        astro: `<span class="c">// Astro, plain HTML, anything — no wrapper needed</span>
+&lt;script&gt;
+  <span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@shadekit/element';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+  defineShaderElement({ aurora });
+&lt;/script&gt;
+
+&lt;sk-shader shader="aurora" speed="0.4"&gt;&lt;/sk-shader&gt;`,
+      };
+
+      const pre = document.getElementById('fw-code');
+      const langEl = document.getElementById('fw-lang');
+      if (pre) pre.innerHTML = snippets.react;
+
+      document.getElementById('fw-tabs')?.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.fw-tab') as HTMLElement | null;
+        if (!btn) return;
+        document.querySelectorAll('#fw-tabs .fw-tab').forEach((t) => t.removeAttribute('data-active'));
+        btn.setAttribute('data-active', '');
+        if (pre) pre.innerHTML = snippets[btn.dataset.fw ?? 'react'];
+        if (langEl) langEl.textContent = btn.dataset.fw ?? 'react';
+      });
+
+      // copy the shown snippet — textContent decodes the &lt; entities back
+      // to real code, so the clipboard gets exactly what the user sees
+      document.getElementById('fw-copy')?.addEventListener('click', async (e) => {
+        const btn = e.target as HTMLElement;
+        try {
+          await navigator.clipboard.writeText(pre?.textContent ?? '');
+          btn.textContent = 'copied';
+        } catch {
+          btn.textContent = 'select & ctrl+c';
+        }
+        setTimeout(() => (btn.textContent = 'copy'), 1500);
+      });
+
+      /* ---------- style library ---------- */
+      const COLL_ORDER = ['mono', 'ember', 'abyss', 'neon'] as const;
+      const libGrid = document.getElementById('lib-grid')!;
+      const filterBar = document.getElementById('lib-filters')!;
+      const countEl = document.getElementById('lib-count')!;
+      let coll: string = COLL_ORDER[0];
+      let list: string[] = styleCollections[coll];
+
+      const renderFilters = () => {
+        filterBar.querySelectorAll('.fw-tab').forEach((t) => t.remove());
+        for (const c of COLL_ORDER) {
+          const b = document.createElement('button');
+          b.className = 'fw-tab';
+          b.textContent = c;
+          if (c === coll) b.setAttribute('data-active', '');
+          b.addEventListener('click', () => {
+            coll = c;
+            list = styleCollections[c];
+            renderFilters();
+            renderGrid();
+          });
+          filterBar.insertBefore(b, countEl);
+        }
+        countEl.textContent = `${list.length} / ${styleCount} styles`;
+      };
+
+      const renderGrid = () => {
+        libGrid.innerHTML = '';
+        list.forEach((name, i) => {
+          const preset = styles[name];
+          const card = document.createElement('button');
+          card.className = 'lib-card';
+          card.dataset.style = name;
+          card.toggleAttribute('data-hero', name === heroStyle);
+          card.setAttribute('aria-label', `Open ${name}`);
+          card.innerHTML =
+            `<sk-shader style="${name}"></sk-shader>` +
+            `<div class="card-meta"><span class="chip">${name}</span></div>` +
+            `<div class="lib-card-foot"><span>${preset.shader}</span>` +
+            `<span class="lib-foot-actions"><span class="lib-hero" role="button" tabindex="0" ` +
+            `title="Set as hero" aria-label="Set ${name} as hero">↑ hero</span>` +
+            `<span class="lib-open">Open ↗</span></span></div>`;
+          const heroBtn = card.querySelector('.lib-hero')!;
+          const applyHero = (e: Event) => {
+            e.stopPropagation();
+            e.preventDefault();
+            void setHeroStyle(name);
+          };
+          heroBtn.addEventListener('click', applyHero);
+          heroBtn.addEventListener('keydown', (e) => {
+            if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') applyHero(e);
+          });
+          card.addEventListener('click', () => openDetail(i));
+          libGrid.appendChild(card);
+        });
+        bindCursor(libGrid);
+      };
+
+      /* ---------- detail overlay ---------- */
+      const overlay = document.getElementById('sk-overlay')!;
+      const canvasWrap = document.getElementById('detail-canvas-wrap')!;
+      const nameEl = document.getElementById('detail-name')!;
+      const engineEl = document.getElementById('detail-engine')!;
+      const slidersEl = document.getElementById('detail-sliders')!;
+      const fxEl = document.getElementById('detail-fx')!;
+      const fx2El = document.getElementById('detail-fx2')!;
+      const codeEl = document.getElementById('detail-code')!;
+      const tabsEl = document.getElementById('detail-tabs')!;
+      let detailEl: HTMLElement | null = null;
+      let idx = 0;
+      let curUni: Record<string, unknown> = {};
+      let curFw = 'html';
+
+      const FX1: [string, number, number, number][] = [
+        ['grain', 0, 0.5, 0.005], ['vignette', 0, 1, 0.01],
+        ['posterize', 0, 12, 1], ['scanline', 0, 1, 0.01],
+      ];
+      const FX2: [string, number, number, number][] = [
+        ['hue shift', -3.14, 3.14, 0.01], ['contrast', -0.5, 1, 0.01],
+        ['brightness', -0.5, 0.5, 0.005], ['invert', 0, 1, 0.01],
+      ];
+
+      const setUni = (key: string, val: UniformValue) =>
+        detailEl?.setAttribute(key, typeof val === 'number' ? String(val) : JSON.stringify(val));
+
+      const addSlider = (
+        parent: HTMLElement, label: string, min: number, max: number,
+        step: number, val: number, cb: (x: number) => void,
+      ) => {
+        const row = document.createElement('div');
+        row.className = 'sk-slider';
+        row.innerHTML =
+          `<span>${label}</span>` +
+          `<input type="range" min="${min}" max="${max}" step="${step}" value="${val}">` +
+          `<span class="v">${val.toFixed(2)}</span>`;
+        const input = row.querySelector('input')!;
+        const out = row.querySelector('.v')!;
+        input.addEventListener('input', () => {
+          const x = Number(input.value);
+          out.textContent = x.toFixed(2);
+          cb(x);
+        });
+        parent.appendChild(row);
+        bindCursor(row);
+      };
+
+      const buildControls = (name: string) => {
+        const preset = styles[name];
+        const def = shaderDefs[preset.shader];
+        curUni = { ...preset.uniforms };
+        const vals: Record<string, UniformValue> = { ...preset.uniforms };
+        slidersEl.querySelectorAll('.sk-slider').forEach((r) => r.remove());
+        fxEl.querySelectorAll('.sk-slider').forEach((r) => r.remove());
+        fx2El.querySelectorAll('.sk-slider').forEach((r) => r.remove());
+
+        for (const [key, u] of Object.entries(def.uniforms ?? {})) {
+          const v = vals[key] ?? u.default;
+          if (u.size === 1) {
+            addSlider(slidersEl, key, 0, Math.max(Number(u.default) * 2, 1), 0.01, Number(v),
+              (x) => { vals[key] = x; curUni[key] = x; setUni(key, x); });
+          } else {
+            for (let c = 0; c < u.size; c++) {
+              const init = Array.isArray(v) ? (v[c] ?? 0) : 0;
+              addSlider(slidersEl, `${key}.${'xyzw'[c]}`, 0, 1, 0.01, init, (x) => {
+                const a = Array.isArray(vals[key]) ? [...vals[key]] : Array.from({ length: u.size }, () => 0);
+                a[c] = x;
+                vals[key] = a;
+                curUni[key] = a;
+                setUni(key, a);
+              });
+            }
+          }
+        }
+
+        const fx1 = Array.isArray(vals.postfx) ? [...vals.postfx] : [0, 0, 0, 0];
+        FX1.forEach(([label, min, max, step], i) =>
+          addSlider(fxEl, label, min, max, step, fx1[i], (x) => {
+            fx1[i] = x;
+            curUni.postfx = fx1;
+            setUni('postfx', fx1);
+          }));
+        const fx2 = Array.isArray(vals.postfx2) ? [...vals.postfx2] : [0, 0, 0, 0];
+        FX2.forEach(([label, min, max, step], i) =>
+          addSlider(fx2El, label, min, max, step, fx2[i], (x) => {
+            fx2[i] = x;
+            curUni.postfx2 = fx2;
+            setUni('postfx2', fx2);
+          }));
+      };
+
+      const snippetsFor = (name: string, eng: string, uni: Record<string, unknown>) => ({
+        html: `<sk-shader style="${name}"></sk-shader>`,
+        react: `import { Shader } from '@shadekit/react';\nimport { ${eng} } from '@shadekit/shaders/${eng}';\n\n<Shader\n  shader={${eng}}\n  uniforms={${JSON.stringify(uni)}}\n/>`,
+        svelte: `<script>\n  import { Shader } from '@shadekit/svelte';\n  import { ${eng} } from '@shadekit/shaders/${eng}';\n<\/script>\n\n<Shader shader={${eng}} uniforms={${JSON.stringify(uni)}} />`,
+      });
+
+      const setSnippet = (fw: string) => {
+        curFw = fw;
+        const preset = styles[list[idx]];
+        codeEl.textContent = snippetsFor(list[idx], preset.shader, curUni)[fw as 'html'];
+        tabsEl.querySelectorAll('.fw-tab').forEach((t) =>
+          t.toggleAttribute('data-active', (t as HTMLElement).dataset.fw === fw));
+      };
+
+      const applyStyle = () => {
+        const name = list[idx];
+        nameEl.textContent = name;
+        engineEl.textContent = styles[name].shader;
+        detailEl?.setAttribute('style', name);
+        buildControls(name);
+        setSnippet(curFw);
+      };
+
+      const openDetail = (i: number) => {
+        idx = i;
+        overlay.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+        detailEl = document.createElement('sk-shader');
+        canvasWrap.replaceChildren(detailEl);
+        applyStyle();
+      };
+      const closeDetail = () => {
+        overlay.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+        canvasWrap.replaceChildren();
+        detailEl = null;
+      };
+      const stepDetail = (d: number) => {
+        idx = (idx + d + list.length) % list.length;
+        applyStyle();
+      };
+
+      document.getElementById('detail-close')!.addEventListener('click', closeDetail);
+      document.getElementById('sk-backdrop')!.addEventListener('click', closeDetail);
+      document.getElementById('detail-prev')!.addEventListener('click', () => stepDetail(-1));
+      document.getElementById('detail-next')!.addEventListener('click', () => stepDetail(1));
+      document.getElementById('detail-hero')!.addEventListener('click', () => {
+        void setHeroStyle(list[idx], { ...curUni } as Record<string, UniformValue>);
+        closeDetail();
+        lenis.scrollTo(0);
+      });
+      tabsEl.addEventListener('click', (e) => {
+        const fw = (e.target as HTMLElement).closest('.fw-tab') as HTMLElement | null;
+        if (fw?.dataset.fw) setSnippet(fw.dataset.fw);
+      });
+      document.getElementById('detail-copy')!.addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText(codeEl.textContent ?? '');
+        (e.target as HTMLElement).textContent = 'copied';
+        setTimeout(() => ((e.target as HTMLElement).textContent = 'copy'), 1500);
+      });
+      addEventListener('keydown', (e) => {
+        if (overlay.hasAttribute('hidden')) return;
+        if (e.key === 'Escape') closeDetail();
+        if (e.key === 'ArrowLeft') stepDetail(-1);
+        if (e.key === 'ArrowRight') stepDetail(1);
+      });
+
+      renderFilters();
+      renderGrid();
+    </script>
+  </body>
+</html>

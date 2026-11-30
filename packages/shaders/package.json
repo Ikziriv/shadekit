@@ -1,0 +1,53 @@
+{
+  "name": "@shadekit/shaders",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@shadekit/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@shaderfrog/glsl-parser": "7.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "wgsl_reflect": "1.6.0"
+  },
+  "description": "Tree-shakable shader effects for @shadekit/core — one module per effect, WGSL + GLSL",
+  "keywords": [
+    "shader",
+    "effects",
+    "webgpu",
+    "webgl",
+    "wgsl",
+    "glsl",
+    "presets"
+  ],
+  "license": "MIT",
+  "author": "Rizky Ivan Darmawan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ikziriv/shadekit.git",
+    "directory": "packages/shaders"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
