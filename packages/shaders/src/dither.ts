@@ -1,4 +1,4 @@
-import type { ShaderDefinition } from '@shadekit/core';
+import type { ShaderDefinition } from '@ikziriv/core';
 import { GLSL_INTERACT, WGSL_INTERACT } from './lib/interact.js';
 import { GLSL_NOISE, WGSL_NOISE } from './lib/noise.js';
 

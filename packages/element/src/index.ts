@@ -3,7 +3,7 @@ import {
   type ShaderDefinition,
   type ShaderOptions,
   type UniformValue,
-} from '@shadekit/core';
+} from '@ikziriv/core';
 
 export interface ShaderElement extends HTMLElement {
   /** The live engine instance (undefined until connected + mounted). */

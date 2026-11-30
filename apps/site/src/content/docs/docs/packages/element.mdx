@@ -1,5 +1,5 @@
 ---
-title: '@shadekit/element'
+title: '@ikziriv/element'
 description: The <sk-shader> custom element — shaders in Astro, plain HTML, and any framework.
 sidebar:
   order: 3
@@ -15,9 +15,9 @@ The zero-wrapper path: a real custom element, so it works anywhere a
 ## Defining the element
 
 ```ts
-import { defineShaderElement } from '@shadekit/element';
-import { aurora, nebula } from '@shadekit/shaders';
-import { styles } from '@shadekit/shaders/styles';
+import { defineShaderElement } from '@ikziriv/element';
+import { aurora, nebula } from '@ikziriv/shaders';
+import { styles } from '@ikziriv/shaders/styles';
 
 defineShaderElement({ aurora, nebula }, { styles });
 ```
@@ -32,7 +32,7 @@ defineShaderElement(
 | Option | Description |
 | --- | --- |
 | `tag` | Custom element tag name. Default `'sk-shader'` |
-| `styles` | Preset registry for `style="..."` — pass `@shadekit/shaders`' `styles` |
+| `styles` | Preset registry for `style="..."` — pass `@ikziriv/shaders`' `styles` |
 | `...ShaderOptions` | Every [engine option](/docs/packages/core/#shaderoptions) (`backend`, `pointer`, `maxDpr`, `paused`, …) applies to every instance the element creates |
 
 Calling `defineShaderElement` twice with the same tag is a no-op — safe
@@ -89,9 +89,9 @@ sequence them (`ready`-queued).
 <sk-shader style="gradient-dusk"></sk-shader>
 
 <script>
-  import { defineShaderElement } from '@shadekit/element';
-  import { gradient } from '@shadekit/shaders/gradient';
-  import { styles } from '@shadekit/shaders/styles';
+  import { defineShaderElement } from '@ikziriv/element';
+  import { gradient } from '@ikziriv/shaders/gradient';
+  import { styles } from '@ikziriv/shaders/styles';
   defineShaderElement({ gradient }, { styles });
 </script>
 ```

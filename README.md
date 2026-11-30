@@ -5,10 +5,10 @@ WebGL2 fallback, one framework-agnostic engine, thin wrappers everywhere.
 
 ```
 packages/
-  core      @shadekit/core     — device pool, ticker, ShaderInstance, uniform schema
-  shaders   @shadekit/shaders  — one file per effect (WGSL + GLSL), tree-shakable
-  element   @shadekit/element  — <sk-shader> custom element (Astro, plain HTML, any fw)
-  react     @shadekit/react    — <Shader> component
+  core      @ikziriv/core     — device pool, ticker, ShaderInstance, uniform schema
+  shaders   @ikziriv/shaders  — one file per effect (WGSL + GLSL), tree-shakable
+  element   @ikziriv/element  — <sk-shader> custom element (Astro, plain HTML, any fw)
+  react     @ikziriv/react    — <Shader> component
 apps/
   site                       — Astro showcase (Cloudflare Workers)
 ```
@@ -36,3 +36,13 @@ pnpm typecheck
   (viewport progress + velocity, opt-in per shader).
 - Uniforms are one vec4 slot per field — identical packing on WebGPU and
   WebGL2, single `writeBuffer`/`uniform4fv` upload per frame.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT License](LICENSE-MIT) at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally
+submitted for inclusion in this work by you, as defined in the Apache-2.0
+license, shall be dual licensed as above, without any additional terms or
+conditions.

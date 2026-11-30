@@ -1,5 +1,5 @@
 ---
-title: '@shadekit/core'
+title: '@ikziriv/core'
 description: The framework-agnostic engine — ShaderInstance, options, and uniform plumbing.
 sidebar:
   order: 1
@@ -11,8 +11,8 @@ yourself or build a wrapper for a framework shadekit doesn't ship.
 ## ShaderInstance
 
 ```ts
-import { ShaderInstance } from '@shadekit/core';
-import { aurora } from '@shadekit/shaders/aurora';
+import { ShaderInstance } from '@ikziriv/core';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 const instance = new ShaderInstance(aurora, { pointer: true });
 await instance.mount(canvas);       // also resolves via instance.ready
@@ -80,7 +80,7 @@ Exported for wrapper authors and codegen:
 ## getSharedDevice
 
 ```ts
-import { getSharedDevice } from '@shadekit/core';
+import { getSharedDevice } from '@ikziriv/core';
 
 const device = await getSharedDevice(); // GPUDevice | null
 ```

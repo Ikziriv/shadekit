@@ -13,9 +13,9 @@ Define `<sk-shader>` once, then use it anywhere on the page.
 
 ```html
 <script type="module">
-  import { defineShaderElement } from '@shadekit/element';
-  import { aurora } from '@shadekit/shaders/aurora';
-  import { styles } from '@shadekit/shaders/styles';
+  import { defineShaderElement } from '@ikziriv/element';
+  import { aurora } from '@ikziriv/shaders/aurora';
+  import { styles } from '@ikziriv/shaders/styles';
 
   defineShaderElement({ aurora }, { styles });
 </script>
@@ -37,8 +37,8 @@ Values parse as floats or JSON arrays — see
 ## With React
 
 ```tsx
-import { Shader } from '@shadekit/react';
-import { aurora } from '@shadekit/shaders/aurora';
+import { Shader } from '@ikziriv/react';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 export function Hero() {
   return <Shader shader={aurora} uniforms={{ speed: 0.4 }} />;
@@ -51,8 +51,8 @@ export function Hero() {
 ## With the raw engine
 
 ```ts
-import { ShaderInstance } from '@shadekit/core';
-import { aurora } from '@shadekit/shaders/aurora';
+import { ShaderInstance } from '@ikziriv/core';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 const instance = new ShaderInstance(aurora, { pointer: true });
 await instance.mount(document.querySelector('canvas'));
@@ -61,4 +61,4 @@ instance.updateUniforms({ speed: 0.4 });
 ```
 
 This is the same instance the element and React wrappers drive —
-see [`@shadekit/core`](/docs/packages/core/).
+see [`@ikziriv/core`](/docs/packages/core/).

@@ -90,7 +90,7 @@ import '../styles/global.css';
           </a>
           <div class="install">
             <span class="pm">$</span>
-            <code id="install-cmd">npm i @shadekit/core @shadekit/shaders</code>
+            <code id="install-cmd">npm i @ikziriv/core @ikziriv/shaders</code>
             <button class="copy-btn" id="copy-install">copy</button>
           </div>
         </div>
@@ -244,16 +244,16 @@ import '../styles/global.css';
 
     <script>
       import Lenis from 'lenis';
-      import { defineShaderElement } from '@shadekit/element';
+      import { defineShaderElement } from '@ikziriv/element';
       import {
         aurora, plasma, grid, waves, nebula, gradient,
         ripple, kaleido, dither, beams, marble, field,
         voronoi, caustics, metaballs, starfield, halftone,
         contour, glitch, flowfield,
         styleNames, styleCount, styleCollections,
-      } from '@shadekit/shaders';
-      import { styles } from '@shadekit/shaders/styles';
-      import type { ShaderDefinition, UniformValue } from '@shadekit/core';
+      } from '@ikziriv/shaders';
+      import { styles } from '@ikziriv/shaders/styles';
+      import type { ShaderDefinition, UniformValue } from '@ikziriv/core';
 
       const shaderDefs: Record<string, ShaderDefinition> = {
         aurora, plasma, grid, waves, nebula, gradient,
@@ -397,39 +397,39 @@ import '../styles/global.css';
       // framework snippet tabs
       const snippets: Record<string, string> = {
         react: `<span class="c">// React — reactive props map to uniforms</span>
-<span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/react';
-<span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+<span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/react';
+<span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
 
 <span class="s">export function</span> Hero() {
   <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
 }`,
         svelte: `<span class="c">&lt;!-- Svelte — one component, uniforms as props --&gt;</span>
 &lt;script&gt;
-  <span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/svelte';
-  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+  <span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/svelte';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
 &lt;/script&gt;
 
 &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;`,
         vue: `<span class="c">&lt;!-- Vue --&gt;</span>
 &lt;script setup&gt;
-  <span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/vue';
-  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+  <span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/vue';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
 &lt;/script&gt;
 
 &lt;template&gt;
   &lt;Shader :shader="aurora" :uniforms="{ speed: 0.4 }" /&gt;
 &lt;/template&gt;`,
         solid: `<span class="c">// Solid — fine-grained, zero re-render cost</span>
-<span class="s">import</span> { Shader } <span class="s">from</span> '@shadekit/solid';
-<span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+<span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/solid';
+<span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
 
 <span class="s">export function</span> Hero() {
   <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
 }`,
         astro: `<span class="c">// Astro, plain HTML, anything — no wrapper needed</span>
 &lt;script&gt;
-  <span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@shadekit/element';
-  <span class="s">import</span> { aurora } <span class="s">from</span> '@shadekit/shaders/aurora';
+  <span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@ikziriv/element';
+  <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
   defineShaderElement({ aurora });
 &lt;/script&gt;
 
@@ -614,8 +614,8 @@ import '../styles/global.css';
 
       const snippetsFor = (name: string, eng: string, uni: Record<string, unknown>) => ({
         html: `<sk-shader style="${name}"></sk-shader>`,
-        react: `import { Shader } from '@shadekit/react';\nimport { ${eng} } from '@shadekit/shaders/${eng}';\n\n<Shader\n  shader={${eng}}\n  uniforms={${JSON.stringify(uni)}}\n/>`,
-        svelte: `<script>\n  import { Shader } from '@shadekit/svelte';\n  import { ${eng} } from '@shadekit/shaders/${eng}';\n<\/script>\n\n<Shader shader={${eng}} uniforms={${JSON.stringify(uni)}} />`,
+        react: `import { Shader } from '@ikziriv/react';\nimport { ${eng} } from '@ikziriv/shaders/${eng}';\n\n<Shader\n  shader={${eng}}\n  uniforms={${JSON.stringify(uni)}}\n/>`,
+        svelte: `<script>\n  import { Shader } from '@ikziriv/svelte';\n  import { ${eng} } from '@ikziriv/shaders/${eng}';\n<\/script>\n\n<Shader shader={${eng}} uniforms={${JSON.stringify(uni)}} />`,
       });
 
       const setSnippet = (fw: string) => {

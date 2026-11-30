@@ -1,4 +1,4 @@
-import type { UniformValue } from '@shadekit/core';
+import type { UniformValue } from '@ikziriv/core';
 
 /** A named preset: one engine + a uniform set. Use with `style` on <sk-shader>. */
 export interface ShaderStyle {

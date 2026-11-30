@@ -3,7 +3,7 @@ import {
   buildGlslFragment,
   buildWgslFragment,
   type ShaderDefinition,
-} from '@shadekit/core';
+} from '@ikziriv/core';
 import { parser as glslParser } from '@shaderfrog/glsl-parser';
 // wgsl_reflect's package "main" is CJS-syntax inside a type:module package —
 // the bare specifier is unresolvable, so import the ESM bundle directly.

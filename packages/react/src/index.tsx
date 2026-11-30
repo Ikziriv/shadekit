@@ -4,7 +4,7 @@ import {
   type ShaderDefinition,
   type ShaderOptions,
   type UniformValue,
-} from '@shadekit/core';
+} from '@ikziriv/core';
 
 export interface ShaderProps extends ShaderOptions {
   shader: ShaderDefinition;

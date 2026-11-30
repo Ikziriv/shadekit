@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
-    "@shadekit/core": "workspace:*",
-    "@shadekit/element": "workspace:*",
-    "@shadekit/shaders": "workspace:*",
+    "@ikziriv/core": "workspace:*",
+    "@ikziriv/element": "workspace:*",
+    "@ikziriv/shaders": "workspace:*",
     "astro": "^7.4.13",
     "lenis": "^1.3.29"
   },

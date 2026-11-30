@@ -1,5 +1,5 @@
 ---
-title: '@shadekit/react'
+title: '@ikziriv/react'
 description: The <Shader> component — reactive props mapped to uniforms.
 sidebar:
   order: 4
@@ -11,8 +11,8 @@ A thin component over `ShaderInstance`. Props map to engine options;
 ## Usage
 
 ```tsx
-import { Shader } from '@shadekit/react';
-import { aurora } from '@shadekit/shaders/aurora';
+import { Shader } from '@ikziriv/react';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 export function Hero() {
   return (
@@ -37,7 +37,7 @@ size on the parent.
 | `uniforms` | `Record<string, UniformValue>` | Reactive — each change calls `updateUniforms()` in place |
 | `className` / `style` | — | Applied to the canvas element |
 | `paused` | `boolean` | Reactive — `true` calls `pause()`, `false` calls `play()` |
-| `...ShaderOptions` | — | `backend`, `pointer`, `maxDpr`, `respectReducedMotion`, `frameBudget`, `onError` — see [@shadekit/core](/docs/packages/core/#shaderoptions) |
+| `...ShaderOptions` | — | `backend`, `pointer`, `maxDpr`, `respectReducedMotion`, `frameBudget`, `onError` — see [@ikziriv/core](/docs/packages/core/#shaderoptions) |
 
 ## Behaviour notes
 
@@ -57,8 +57,8 @@ size on the parent.
 `styles` presets are plain data — spread one into `uniforms`:
 
 ```tsx
-import { styles } from '@shadekit/shaders/styles';
-import { aurora } from '@shadekit/shaders/aurora';
+import { styles } from '@ikziriv/shaders/styles';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 const preset = styles['aurora-ember'];
 

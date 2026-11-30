@@ -1,10 +1,10 @@
-# @shadekit/react
+# @ikziriv/react
 
-React `<Shader>` component for `@shadekit` — uniforms as props.
+React `<Shader>` component for `@ikziriv` — uniforms as props.
 
 ```tsx
-import { Shader } from '@shadekit/react';
-import { nebula } from '@shadekit/shaders/nebula';
+import { Shader } from '@ikziriv/react';
+import { nebula } from '@ikziriv/shaders/nebula';
 
 <Shader shader={nebula} speed={0.6} />
 ```

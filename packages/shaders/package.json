@@ -1,5 +1,5 @@
 {
-  "name": "@shadekit/shaders",
+  "name": "@ikziriv/shaders",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -22,7 +22,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@shadekit/core": "workspace:*"
+    "@ikziriv/core": "workspace:*"
   },
   "devDependencies": {
     "@shaderfrog/glsl-parser": "7.0.1",
@@ -30,7 +30,7 @@
     "typescript": "^5.7.2",
     "wgsl_reflect": "1.6.0"
   },
-  "description": "Tree-shakable shader effects for @shadekit/core — one module per effect, WGSL + GLSL",
+  "description": "Tree-shakable shader effects for @ikziriv/core — one module per effect, WGSL + GLSL",
   "keywords": [
     "shader",
     "effects",
@@ -40,7 +40,7 @@
     "glsl",
     "presets"
   ],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "author": "Rizky Ivan Darmawan",
   "repository": {
     "type": "git",

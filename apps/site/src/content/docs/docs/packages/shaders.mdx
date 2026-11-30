@@ -1,5 +1,5 @@
 ---
-title: '@shadekit/shaders'
+title: '@ikziriv/shaders'
 description: 20 effect engines (WGSL + GLSL) and 179 named style presets — tree-shakable per file.
 sidebar:
   order: 2
@@ -12,10 +12,10 @@ One file per effect. Each exports a `ShaderDefinition` — the same object
 
 ```ts
 // per-engine import — bundlers drop everything else
-import { aurora } from '@shadekit/shaders/aurora';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 // or from the index when you want several
-import { aurora, nebula, glitch } from '@shadekit/shaders';
+import { aurora, nebula, glitch } from '@ikziriv/shaders';
 ```
 
 `sideEffects: false` on the package means a per-file import keeps your
@@ -24,8 +24,8 @@ bundle to exactly the engines you name.
 ## The styles registry
 
 ```ts
-import { styles, styleCount, styleNames, styleCollections } from '@shadekit/shaders';
-// or just the registry: '@shadekit/shaders/styles'
+import { styles, styleCount, styleNames, styleCollections } from '@ikziriv/shaders';
+// or just the registry: '@ikziriv/shaders/styles'
 ```
 
 | Export | Type | Description |
@@ -51,7 +51,7 @@ A `ShaderDefinition` needs both backends — identical uniform packing
 keeps them interchangeable:
 
 ```ts
-import type { ShaderDefinition } from '@shadekit/core';
+import type { ShaderDefinition } from '@ikziriv/core';
 
 export const myShader: ShaderDefinition = {
   name: 'my-shader',   // unique — keys the shared pipeline cache

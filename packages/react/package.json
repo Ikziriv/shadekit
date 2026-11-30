@@ -1,5 +1,5 @@
 {
-  "name": "@shadekit/react",
+  "name": "@ikziriv/react",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -18,7 +18,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@shadekit/core": "workspace:*"
+    "@ikziriv/core": "workspace:*"
   },
   "peerDependencies": {
     "react": ">=18"
@@ -28,7 +28,7 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
   },
-  "description": "React <Shader> component for @shadekit — uniforms as props",
+  "description": "React <Shader> component for @ikziriv — uniforms as props",
   "keywords": [
     "react",
     "shader",
@@ -36,7 +36,7 @@
     "webgl",
     "component"
   ],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "author": "Rizky Ivan Darmawan",
   "repository": {
     "type": "git",

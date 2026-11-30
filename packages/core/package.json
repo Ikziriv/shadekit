@@ -1,5 +1,5 @@
 {
-  "name": "@shadekit/core",
+  "name": "@ikziriv/core",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -31,7 +31,7 @@
     "animation",
     "canvas"
   ],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "author": "Rizky Ivan Darmawan",
   "repository": {
     "type": "git",

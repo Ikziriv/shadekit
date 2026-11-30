@@ -1,4 +1,4 @@
-import type { ShaderDefinition } from '@shadekit/core';
+import type { ShaderDefinition } from '@ikziriv/core';
 
 export const metaballs: ShaderDefinition = {
   name: 'metaballs',

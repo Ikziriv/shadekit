@@ -15,12 +15,12 @@ tree-shake every engine you don't import. Works with `pnpm`, `npm`,
 
 | Path | Packages |
 | --- | --- |
-| React app | `@shadekit/react` + `@shadekit/shaders` |
-| Everything else | `@shadekit/element` + `@shadekit/shaders` |
-| Your own wrapper / direct canvas control | `@shadekit/core` + `@shadekit/shaders` |
+| React app | `@ikziriv/react` + `@ikziriv/shaders` |
+| Everything else | `@ikziriv/element` + `@ikziriv/shaders` |
+| Your own wrapper / direct canvas control | `@ikziriv/core` + `@ikziriv/shaders` |
 
-`@shadekit/element` and `@shadekit/react` already depend on
-`@shadekit/core` — installing them pulls the engine transitively.
+`@ikziriv/element` and `@ikziriv/react` already depend on
+`@ikziriv/core` — installing them pulls the engine transitively.
 Dedicated wrappers other than React aren't shipped yet; the
 `<sk-shader>` custom element covers every framework that renders
 standard DOM elements.
@@ -31,12 +31,12 @@ standard DOM elements.
   <TabItem label="React">
 
 ```bash
-pnpm add @shadekit/react @shadekit/shaders
+pnpm add @ikziriv/react @ikziriv/shaders
 ```
 
 ```tsx
-import { Shader } from '@shadekit/react';
-import { aurora } from '@shadekit/shaders/aurora';
+import { Shader } from '@ikziriv/react';
+import { aurora } from '@ikziriv/shaders/aurora';
 
 export function Hero() {
   return (
@@ -48,7 +48,7 @@ export function Hero() {
 ```
 
 `uniforms` is reactive — a new object updates in place without
-remounting. Full props: [`@shadekit/react`](/docs/packages/react/).
+remounting. Full props: [`@ikziriv/react`](/docs/packages/react/).
 
 **Next.js App Router:** add `'use client'` to the file using `<Shader>`
 (it uses hooks). SSR is safe — the instance mounts in `useEffect`, so
@@ -58,15 +58,15 @@ nothing renders on the server.
   <TabItem label="Vue">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 Register once in `main.ts` before mounting the app:
 
 ```ts
-import { defineShaderElement } from '@shadekit/element';
-import { aurora } from '@shadekit/shaders/aurora';
-import { styles } from '@shadekit/shaders/styles';
+import { defineShaderElement } from '@ikziriv/element';
+import { aurora } from '@ikziriv/shaders/aurora';
+import { styles } from '@ikziriv/shaders/styles';
 
 defineShaderElement({ aurora }, { styles });
 ```
@@ -97,7 +97,7 @@ Two Vue-specific notes:
   <TabItem label="Svelte">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```svelte
@@ -105,9 +105,9 @@ pnpm add @shadekit/element @shadekit/shaders
   import { onMount } from 'svelte';
 
   onMount(async () => {
-    const { defineShaderElement } = await import('@shadekit/element');
-    const { aurora } = await import('@shadekit/shaders/aurora');
-    const { styles } = await import('@shadekit/shaders/styles');
+    const { defineShaderElement } = await import('@ikziriv/element');
+    const { aurora } = await import('@ikziriv/shaders/aurora');
+    const { styles } = await import('@ikziriv/shaders/styles');
     defineShaderElement({ aurora }, { styles });
   });
 </script>
@@ -124,14 +124,14 @@ import in the component or `main.ts` is fine.
   <TabItem label="Solid">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```tsx
 import { onMount } from 'solid-js';
-import { defineShaderElement } from '@shadekit/element';
-import { aurora } from '@shadekit/shaders/aurora';
-import { styles } from '@shadekit/shaders/styles';
+import { defineShaderElement } from '@ikziriv/element';
+import { aurora } from '@ikziriv/shaders/aurora';
+import { styles } from '@ikziriv/shaders/styles';
 
 export function Hero() {
   onMount(() => defineShaderElement({ aurora }, { styles }));
@@ -148,14 +148,14 @@ see [`<sk-shader>` element](/docs/packages/element/).
   <TabItem label="Preact">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```tsx
 import { useEffect } from 'preact/hooks';
-import { defineShaderElement } from '@shadekit/element';
-import { aurora } from '@shadekit/shaders/aurora';
-import { styles } from '@shadekit/shaders/styles';
+import { defineShaderElement } from '@ikziriv/element';
+import { aurora } from '@ikziriv/shaders/aurora';
+import { styles } from '@ikziriv/shaders/styles';
 
 export function Hero() {
   useEffect(() => {
@@ -172,15 +172,15 @@ straight through to the DOM.
   <TabItem label="Angular">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 Register in `main.ts`:
 
 ```ts
-import { defineShaderElement } from '@shadekit/element';
-import { aurora } from '@shadekit/shaders/aurora';
-import { styles } from '@shadekit/shaders/styles';
+import { defineShaderElement } from '@ikziriv/element';
+import { aurora } from '@ikziriv/shaders/aurora';
+import { styles } from '@ikziriv/shaders/styles';
 
 defineShaderElement({ aurora }, { styles });
 ```
@@ -201,16 +201,16 @@ export class HeroComponent {}
   <TabItem label="Astro">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```astro
 <sk-shader style="gradient-dusk" class="shader-block"></sk-shader>
 
 <script>
-  import { defineShaderElement } from '@shadekit/element';
-  import { gradient } from '@shadekit/shaders/gradient';
-  import { styles } from '@shadekit/shaders/styles';
+  import { defineShaderElement } from '@ikziriv/element';
+  import { gradient } from '@ikziriv/shaders/gradient';
+  import { styles } from '@ikziriv/shaders/styles';
   defineShaderElement({ gradient }, { styles });
 </script>
 ```
@@ -223,7 +223,7 @@ once.
   <TabItem label="Qwik">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```tsx
@@ -231,9 +231,9 @@ import { component$, useVisibleTask$ } from '@builder.io/qwik';
 
 export const Hero = component$(() => {
   useVisibleTask$(async () => {
-    const { defineShaderElement } = await import('@shadekit/element');
-    const { aurora } = await import('@shadekit/shaders/aurora');
-    const { styles } = await import('@shadekit/shaders/styles');
+    const { defineShaderElement } = await import('@ikziriv/element');
+    const { aurora } = await import('@ikziriv/shaders/aurora');
+    const { styles } = await import('@ikziriv/shaders/styles');
     defineShaderElement({ aurora }, { styles });
   });
   return <sk-shader style="aurora-ember" class="shader-block" />;
@@ -248,16 +248,16 @@ for a background effect.
   <TabItem label="HTML">
 
 ```bash
-pnpm add @shadekit/element @shadekit/shaders
+pnpm add @ikziriv/element @ikziriv/shaders
 ```
 
 ```html
 <sk-shader style="starfield-mono" class="shader-block"></sk-shader>
 
 <script type="module">
-  import { defineShaderElement } from '@shadekit/element';
-  import { starfield } from '@shadekit/shaders/starfield';
-  import { styles } from '@shadekit/shaders/styles';
+  import { defineShaderElement } from '@ikziriv/element';
+  import { starfield } from '@ikziriv/shaders/starfield';
+  import { styles } from '@ikziriv/shaders/styles';
   defineShaderElement({ starfield }, { styles });
 </script>
 ```

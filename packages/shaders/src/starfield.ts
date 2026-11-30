@@ -1,4 +1,4 @@
-import type { ShaderDefinition } from '@shadekit/core';
+import type { ShaderDefinition } from '@ikziriv/core';
 import { WGSL_NOISE, GLSL_NOISE } from './lib/noise.js';
 
 export const starfield: ShaderDefinition = {

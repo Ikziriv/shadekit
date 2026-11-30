@@ -1,4 +1,4 @@
-# @shadekit/element
+# @ikziriv/element
 
 `<sk-shader>` custom element — runs in Astro, plain HTML, or any framework.
 Uniforms are set as attributes/props on the element.

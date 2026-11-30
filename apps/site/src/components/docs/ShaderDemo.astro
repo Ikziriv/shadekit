@@ -12,15 +12,15 @@ const { style, height = '18rem' } = Astro.props;
 </div>
 
 <script>
-  import { defineShaderElement } from '@shadekit/element';
+  import { defineShaderElement } from '@ikziriv/element';
   import {
     aurora, plasma, grid, waves, nebula, gradient,
     ripple, kaleido, dither, beams, marble, field,
     voronoi, caustics, metaballs, starfield, halftone,
     contour, glitch, flowfield,
-  } from '@shadekit/shaders';
-  import { styles } from '@shadekit/shaders/styles';
-  import type { ShaderDefinition } from '@shadekit/core';
+  } from '@ikziriv/shaders';
+  import { styles } from '@ikziriv/shaders/styles';
+  import type { ShaderDefinition } from '@ikziriv/core';
 
   const shaderDefs: Record<string, ShaderDefinition> = {
     aurora, plasma, grid, waves, nebula, gradient,

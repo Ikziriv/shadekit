@@ -1,4 +1,4 @@
-import type { ShaderDefinition } from '@shadekit/core';
+import type { ShaderDefinition } from '@ikziriv/core';
 
 export const plasma: ShaderDefinition = {
   name: 'plasma',
