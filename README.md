@@ -1,4 +1,4 @@
-# shadekit
+# <img src="./apps/site/public/logo.svg" alt="" width="26" height="26" valign="middle" /> shadekit
 
 Composable GPU shader animations for every framework. WebGPU-first with a
 WebGL2 fallback, one framework-agnostic engine, thin wrappers everywhere.

@@ -271,6 +271,66 @@ export const styles: Record<string, ShaderStyle> = {
   'flowfield-ghost': s('flowfield', { speed: 0.3, scale: 3.0, color: [0.5, 0.52, 0.58], postfx: [0.08, 0.3, 0, 0] }),
   'flowfield-mono': s('flowfield', { speed: 0.35, scale: 3.0, color: [0.72, 0.74, 0.78] }),
 
+  /* ---------------- silk (8) ---------------- */
+  'silk-mono': s('silk', { speed: 0.35, scale: 2.2, color: [0.65, 0.65, 0.7] }),
+  'silk-ember': s('silk', { speed: 0.4, scale: 2.4, color: [0.88, 0.45, 0.3] }),
+  'silk-abyss': s('silk', { speed: 0.3, scale: 2.6, color: [0.2, 0.4, 0.65] }),
+  'silk-mint': s('silk', { speed: 0.35, scale: 2.2, color: [0.4, 0.8, 0.65] }),
+  'silk-rose': s('silk', { speed: 0.35, scale: 2.0, color: [0.85, 0.5, 0.6] }),
+  'silk-gold': s('silk', { speed: 0.3, scale: 2.4, color: [0.85, 0.68, 0.35] }),
+  'silk-violet': s('silk', { speed: 0.35, scale: 2.3, color: [0.65, 0.5, 0.85] }),
+  'silk-ice': s('silk', { speed: 0.28, scale: 2.5, color: [0.55, 0.75, 0.9] }),
+
+  /* ---------------- liquid (8) ---------------- */
+  'liquid-chrome': s('liquid', { speed: 0.3, scale: 2.8, color: [0.6, 0.63, 0.7] }),
+  'liquid-gold': s('liquid', { speed: 0.3, scale: 2.6, color: [0.85, 0.68, 0.35] }),
+  'liquid-ember': s('liquid', { speed: 0.35, scale: 3.0, color: [0.88, 0.4, 0.28] }),
+  'liquid-abyss': s('liquid', { speed: 0.25, scale: 3.2, color: [0.2, 0.4, 0.65] }),
+  'liquid-mint': s('liquid', { speed: 0.3, scale: 2.8, color: [0.4, 0.8, 0.65] }),
+  'liquid-rose': s('liquid', { speed: 0.3, scale: 2.6, color: [0.85, 0.5, 0.6] }),
+  'liquid-violet': s('liquid', { speed: 0.3, scale: 2.8, color: [0.65, 0.5, 0.85] }),
+  'liquid-slow': s('liquid', { speed: 0.15, scale: 3.0, color: [0.65, 0.68, 0.75] }),
+
+  /* ---------------- moire (8) ---------------- */
+  'moire-mono': s('moire', { speed: 0.4, density: 32, color: [0.7, 0.72, 0.78] }),
+  'moire-cyan': s('moire', { speed: 0.45, density: 34, color: [0.4, 0.8, 0.9] }),
+  'moire-ember': s('moire', { speed: 0.4, density: 30, color: [0.88, 0.5, 0.35] }),
+  'moire-violet': s('moire', { speed: 0.4, density: 32, color: [0.65, 0.5, 0.85] }),
+  'moire-dense': s('moire', { speed: 0.45, density: 52, color: [0.6, 0.7, 0.9] }),
+  'moire-fine': s('moire', { speed: 0.35, density: 44, color: [0.7, 0.72, 0.8] }),
+  'moire-slow': s('moire', { speed: 0.2, density: 28, color: [0.6, 0.65, 0.75] }),
+  'moire-gold': s('moire', { speed: 0.4, density: 30, color: [0.85, 0.68, 0.35] }),
+
+  /* ---------------- prism (8) ---------------- */
+  'prism-mono': s('prism', { speed: 0.35, scale: 3.0, spread: 0.6, color: [0.7, 0.72, 0.78] }),
+  'prism-ember': s('prism', { speed: 0.4, scale: 3.0, spread: 1.1, color: [0.85, 0.5, 0.35] }),
+  'prism-abyss': s('prism', { speed: 0.3, scale: 3.4, spread: 0.9, color: [0.2, 0.4, 0.65] }),
+  'prism-neon': s('prism', { speed: 0.45, scale: 3.0, spread: 1.3, color: [0.4, 0.9, 0.85] }),
+  'prism-cyan': s('prism', { speed: 0.4, scale: 3.2, spread: 1.0, color: [0.4, 0.75, 0.9] }),
+  'prism-violet': s('prism', { speed: 0.35, scale: 3.0, spread: 1.1, color: [0.65, 0.5, 0.85] }),
+  'prism-wide': s('prism', { speed: 0.35, scale: 2.2, spread: 1.5, color: [0.7, 0.7, 0.8] }),
+  'prism-tight': s('prism', { speed: 0.4, scale: 4.5, spread: 0.7, color: [0.65, 0.7, 0.85] }),
+
+  /* ---------------- particles (8) ---------------- */
+  'particles-mono': s('particles', { speed: 0.4, density: 9, color: [0.72, 0.74, 0.8] }),
+  'particles-ember': s('particles', { speed: 0.45, density: 9, color: [0.9, 0.55, 0.35] }),
+  'particles-cyan': s('particles', { speed: 0.4, density: 9, color: [0.4, 0.8, 0.9] }),
+  'particles-gold': s('particles', { speed: 0.35, density: 8, color: [0.85, 0.7, 0.4] }),
+  'particles-dense': s('particles', { speed: 0.4, density: 15, color: [0.65, 0.7, 0.85] }),
+  'particles-drift': s('particles', { speed: 0.2, density: 8, color: [0.6, 0.65, 0.75] }),
+  'particles-violet': s('particles', { speed: 0.4, density: 9, color: [0.65, 0.55, 0.85] }),
+  'particles-fine': s('particles', { speed: 0.35, density: 12, color: [0.7, 0.75, 0.85] }),
+
+  /* ---------------- spiral (8) ---------------- */
+  'spiral-mono': s('spiral', { speed: 0.4, arms: 4, color: [0.68, 0.7, 0.76] }),
+  'spiral-ember': s('spiral', { speed: 0.45, arms: 4, color: [0.88, 0.45, 0.3] }),
+  'spiral-abyss': s('spiral', { speed: 0.3, arms: 5, color: [0.2, 0.4, 0.65] }),
+  'spiral-neon': s('spiral', { speed: 0.5, arms: 3, color: [0.4, 0.9, 0.85] }),
+  'spiral-violet': s('spiral', { speed: 0.4, arms: 4, color: [0.65, 0.5, 0.85] }),
+  'spiral-gold': s('spiral', { speed: 0.35, arms: 4, color: [0.85, 0.68, 0.35] }),
+  'spiral-slow': s('spiral', { speed: 0.2, arms: 6, color: [0.6, 0.65, 0.75] }),
+  'spiral-tight': s('spiral', { speed: 0.45, arms: 7, color: [0.65, 0.7, 0.85] }),
+
   /* ---------------- graded (postfx2: hueShift, contrast, brightness, invert) ---------------- */
   'caustics-xray': s('caustics', { speed: 0.4, scale: 1.0, color: [0.5, 0.6, 0.75], postfx2: [0, 0.2, 0, 1] }),
   'voronoi-duotone': s('voronoi', { speed: 0.4, scale: 4.5, color: [0.6, 0.65, 0.8], postfx2: [2.4, 0.3, 0, 0] }),
@@ -291,20 +351,26 @@ export const styleCollections: Record<string, string[]> = {
     'voronoi-mono', 'caustics-mono', 'metaballs-mono', 'starfield-mono',
     'halftone-mono', 'contour-mono', 'glitch-mono', 'flowfield-mono',
     'dither-paper', 'marble-onyx',
+    'silk-mono', 'liquid-chrome', 'moire-mono', 'prism-mono',
+    'particles-mono', 'spiral-mono',
   ],
   ember: [
     'aurora-ember', 'plasma-lava', 'grid-pulse', 'voronoi-ember',
     'caustics-ember', 'metaballs-ember', 'starfield-ember', 'halftone-ember',
     'contour-ember', 'glitch-ember', 'flowfield-ember', 'field-warm',
+    'silk-ember', 'liquid-ember', 'moire-ember', 'particles-ember',
+    'spiral-ember',
   ],
   abyss: [
     'aurora-abyss', 'nebula-abyss', 'plasma-void', 'caustics-abyss',
     'contour-abyss', 'flowfield-abyss', 'starfield-deep', 'field-drift',
     'beams-slow', 'marble-onyx',
+    'silk-abyss', 'liquid-abyss', 'prism-abyss', 'spiral-abyss',
   ],
   neon: [
     'waves-cyan', 'plasma-cyan', 'grid-dense', 'voronoi-neon',
     'glitch-terminal', 'beams-tight', 'field-mint', 'halftone-mint',
     'dither-terminal', 'kaleido-mint',
+    'prism-neon', 'spiral-neon', 'moire-cyan', 'particles-cyan',
   ],
 };

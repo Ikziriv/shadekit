@@ -235,6 +235,17 @@ code, pre, kbd { font-family: var(--font-mono); }
   text-decoration: none;
 }
 .brand-mark { display: block; opacity: 0.9; }
+.brand:hover .brand-mark { opacity: 1; }
+.brand-mark .w { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes brand-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand-mark .w { animation: brand-drift 1.8s ease-in-out infinite; }
+  .brand:hover .brand-mark .w2 { animation-delay: 0.15s; }
+  .brand:hover .brand-mark .w3 { animation-delay: 0.3s; }
+}
 .by {
   font-family: var(--font-mono);
   font-size: 0.68rem;
