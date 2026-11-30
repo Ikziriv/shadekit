@@ -11,7 +11,7 @@ import '../styles/global.css';
     <title>shadekit — shader animations for every framework · Ikziriv</title>
     <meta
       name="description"
-      content="A tiny, composable shader engine for WebGPU with a WebGL2 fallback. One core, thin wrappers for React, Vue, Svelte, Solid, Qwik and Astro."
+      content="A tiny, composable shader engine for WebGPU with a WebGL2 fallback. One core, a React component, and a <sk-shader> element that runs in Vue, Svelte, Solid, Qwik, Astro and plain HTML."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@ import '../styles/global.css';
           <a href="#engine" data-spy="engine">Engine</a>
           <a href="/docs">Docs</a>
           <span class="nav-sep" aria-hidden="true"></span>
-          <a class="nav-cta" href="https://github.com/shadekit/shadekit" rel="external">
+          <a class="nav-cta" href="https://github.com/Ikziriv/shadekit" rel="external">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
             </svg>
@@ -80,8 +80,8 @@ import '../styles/global.css';
           <span class="line2">Any framework.</span>
         </h1>
         <p class="hero-sub" data-enter="2">
-          One framework-agnostic engine, one file per effect, thin wrappers
-          everywhere. Tree-shakable, pointer-aware, and gentle on batteries.
+          One framework-agnostic engine, one file per effect, one custom
+          element everywhere. Tree-shakable, pointer-aware, and gentle on batteries.
         </p>
         <div class="hero-actions" data-enter="3">
           <a class="btn btn-solid" href="#use">
@@ -403,28 +403,35 @@ import '../styles/global.css';
 <span class="s">export function</span> Hero() {
   <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
 }`,
-        svelte: `<span class="c">&lt;!-- Svelte — one component, uniforms as props --&gt;</span>
+        svelte: `<span class="c">&lt;!-- Svelte — register once, then the tag works in any markup --&gt;</span>
 &lt;script&gt;
-  <span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/svelte';
+  <span class="s">import</span> { onMount } <span class="s">from</span> 'svelte';
+  <span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@ikziriv/element';
   <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
+  <span class="s">import</span> { styles } <span class="s">from</span> '@ikziriv/shaders/styles';
+
+  onMount(() =&gt; defineShaderElement({ aurora }, { styles }));
 &lt;/script&gt;
 
-&lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;`,
-        vue: `<span class="c">&lt;!-- Vue --&gt;</span>
-&lt;script setup&gt;
-  <span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/vue';
-  <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;Shader :shader="aurora" :uniforms="{ speed: 0.4 }" /&gt;
-&lt;/template&gt;`,
-        solid: `<span class="c">// Solid — fine-grained, zero re-render cost</span>
-<span class="s">import</span> { Shader } <span class="s">from</span> '@ikziriv/solid';
+&lt;sk-shader style="aurora-ember"&gt;&lt;/sk-shader&gt;`,
+        vue: `<span class="c">&lt;!-- Vue — the &lt;sk-shader&gt; element is a native tag in templates --&gt;</span>
+<span class="c">// main.ts — register once before mounting</span>
+<span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@ikziriv/element';
 <span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
+<span class="s">import</span> { styles } <span class="s">from</span> '@ikziriv/shaders/styles';
+defineShaderElement({ aurora }, { styles });
+
+<span class="c">&lt;!-- any .vue template --&gt;</span>
+&lt;sk-shader style="aurora-ember"&gt;&lt;/sk-shader&gt;`,
+        solid: `<span class="c">// Solid — custom elements render natively in JSX</span>
+<span class="s">import</span> { onMount } <span class="s">from</span> 'solid-js';
+<span class="s">import</span> { defineShaderElement } <span class="s">from</span> '@ikziriv/element';
+<span class="s">import</span> { aurora } <span class="s">from</span> '@ikziriv/shaders/aurora';
+<span class="s">import</span> { styles } <span class="s">from</span> '@ikziriv/shaders/styles';
 
 <span class="s">export function</span> Hero() {
-  <span class="s">return</span> &lt;Shader shader={aurora} uniforms={{ speed: 0.4 }} /&gt;;
+  onMount(() =&gt; defineShaderElement({ aurora }, { styles }));
+  <span class="s">return</span> &lt;sk-shader style="aurora-ember"&gt;&lt;/sk-shader&gt;;
 }`,
         astro: `<span class="c">// Astro, plain HTML, anything — no wrapper needed</span>
 &lt;script&gt;
@@ -615,7 +622,7 @@ import '../styles/global.css';
       const snippetsFor = (name: string, eng: string, uni: Record<string, unknown>) => ({
         html: `<sk-shader style="${name}"></sk-shader>`,
         react: `import { Shader } from '@ikziriv/react';\nimport { ${eng} } from '@ikziriv/shaders/${eng}';\n\n<Shader\n  shader={${eng}}\n  uniforms={${JSON.stringify(uni)}}\n/>`,
-        svelte: `<script>\n  import { Shader } from '@ikziriv/svelte';\n  import { ${eng} } from '@ikziriv/shaders/${eng}';\n<\/script>\n\n<Shader shader={${eng}} uniforms={${JSON.stringify(uni)}} />`,
+        svelte: `<script>\n  import { onMount } from 'svelte';\n  import { defineShaderElement } from '@ikziriv/element';\n  import { ${eng} } from '@ikziriv/shaders/${eng}';\n  import { styles } from '@ikziriv/shaders/styles';\n  onMount(() => defineShaderElement({ ${eng} }, { styles }));\n<\/script>\n\n<sk-shader style="${name}"><\/sk-shader>`,
       });
 
       const setSnippet = (fw: string) => {
