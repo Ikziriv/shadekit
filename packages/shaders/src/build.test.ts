@@ -38,7 +38,10 @@ describe.each(defs.map((d) => [d.name, d] as const))('%s', (_name, def) => {
   });
 
   it('builds valid GLSL', () => {
-    expect(() => glslParser.parse(buildGlslFragment(def))).not.toThrow();
+    const src = buildGlslFragment(def);
+    expect(() => glslParser.parse(src)).not.toThrow();
+    expect(def.glsl).toMatch(/\bo_color\b/);
+    expect(def.glsl).not.toMatch(/\b(gl_FragColor|fragColor)\b/);
   });
 });
 
@@ -71,6 +74,19 @@ describe('styles', () => {
       for (const n of names) {
         expect(styles[n], `collection "${coll}" → unknown style "${n}"`).toBeDefined();
       }
+    }
+  });
+
+  it('every shader has at least one preset and appears in a collection', () => {
+    const styledShaders = new Set(Object.values(styles).map((p) => p.shader));
+    const collectedShaders = new Set(
+      Object.values(styleCollections)
+        .flat()
+        .map((n) => styles[n]?.shader),
+    );
+    for (const def of defs) {
+      expect(styledShaders.has(def.name), `shader "${def.name}" has no presets in styles`).toBe(true);
+      expect(collectedShaders.has(def.name), `shader "${def.name}" is not in any collection`).toBe(true);
     }
   });
 });

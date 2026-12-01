@@ -1,4 +1,5 @@
 import type { ShaderDefinition } from '@ikziriv/core';
+import { GLSL_INTERACT, WGSL_INTERACT } from './lib/interact.js';
 import { WGSL_NOISE, GLSL_NOISE } from './lib/noise.js';
 
 export const starfield: ShaderDefinition = {
@@ -8,7 +9,7 @@ export const starfield: ShaderDefinition = {
     density: { size: 1, default: 14.0 },
     color: { size: 3, default: [0.85, 0.88, 0.95] },
   },
-  wgsl: WGSL_NOISE + /* wgsl */ `
+  wgsl: WGSL_NOISE + WGSL_INTERACT + /* wgsl */ `
 @fragment
 fn fs_main(in: VertexOutput) -> @location(0) vec4f {
   let aspect = uni.resolution.x / uni.resolution.y;
@@ -31,10 +32,12 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4f {
   }
   let tw = vnoise(uv * 3.0 + t * 0.05);
   col += uni.color.xyz * tw * 0.04;
+  let p = vec4f((uni.pulse.xy - 0.5) * vec2f(aspect, 1.0), uni.pulse.zw);
+  col += uni.color.xyz * sk_pulse(uv, p, 1.1, 0.14) * 0.35;
   return vec4f(col, 1.0);
 }
 `,
-  glsl: GLSL_NOISE + /* glsl */ `
+  glsl: GLSL_NOISE + GLSL_INTERACT + /* glsl */ `
 void main() {
   float aspect = u_resolution.x / u_resolution.y;
   vec2 uv = (v_uv - 0.5) * vec2(aspect, 1.0);
@@ -56,6 +59,8 @@ void main() {
   }
   float tw = vnoise(uv * 3.0 + t * 0.05);
   col += u_color.xyz * tw * 0.04;
+  vec4 p = vec4((u_pulse.xy - 0.5) * vec2(aspect, 1.0), u_pulse.zw);
+  col += u_color.xyz * sk_pulse(uv, p, 1.1, 0.14) * 0.35;
   o_color = vec4(col, 1.0);
 }
 `,

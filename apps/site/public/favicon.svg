@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <rect width="48" height="48" rx="12" fill="#09090b"/>
   <rect x="3" y="3" width="42" height="42" rx="10" fill="none" stroke="#f4f4f5" stroke-opacity="0.3" stroke-width="1.5"/>
-  <path d="M9 33c5-8.5 10-8.5 15 0s10 8.5 15 0" fill="none" stroke="#f4f4f5" stroke-width="3" stroke-linecap="round"/>
-  <path d="M9 24c5-6.5 10-6.5 15 0s10 6.5 15 0" fill="none" stroke="#f4f4f5" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M9 15.5c5-4.5 10-4.5 15 0s10 4.5 15 0" fill="none" stroke="#f4f4f5" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M9 31c5-7 10-7 15 0s10 7 15 0" fill="none" stroke="#f4f4f5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 23.8c5-5.4 10-5.4 15 0s10 5.4 15 0" fill="none" stroke="#f4f4f5" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 16.6c5-3.8 10-3.8 15 0s10 3.8 15 0" fill="none" stroke="#f4f4f5" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
 </svg>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import BrandMark from '../components/BrandMark.astro';
 ---
 
 <html lang="en" class="dark" data-type="software">
@@ -36,21 +37,17 @@ import '../styles/global.css';
       <div class="nav-inner">
         <div class="nav-left">
           <a class="brand" href="/" aria-label="shadekit — home">
-            <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
-              <path class="w w1" d="M4.5 16.5c2.5-4.5 5-4.5 7.5 0s5 4.5 7.5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              <path class="w w2" d="M4.5 12c2.5-3.4 5-3.4 7.5 0s5 3.4 7.5 0" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.35" stroke-linecap="round" />
-              <path class="w w3" d="M4.5 7.8c2.5-2.4 5-2.4 7.5 0s5 2.4 7.5 0" stroke="currentColor" stroke-opacity="0.25" stroke-width="1" stroke-linecap="round" />
-            </svg>
+            <BrandMark />
             shadekit
           </a>
           <a class="by" href="https://ikziriv.com" rel="external">by Ikziriv</a>
+          <span class="nav-ver">v0.1.0</span>
         </div>
         <div class="nav-links">
-          <a href="#effects" data-spy="effects">Effects</a>
-          <a href="#use" data-spy="use">Use it</a>
-          <a href="#engine" data-spy="engine">Engine</a>
-          <a href="/docs">Docs</a>
+          <a href="#effects" data-spy="effects"><span class="nav-num">01</span>Effects</a>
+          <a href="#use" data-spy="use"><span class="nav-num">02</span>Use it</a>
+          <a href="#engine" data-spy="engine"><span class="nav-num">03</span>Engine</a>
+          <a href="/docs">Docs<span class="nav-ext" aria-hidden="true">↗</span></a>
           <span class="nav-sep" aria-hidden="true"></span>
           <a class="nav-cta" href="https://github.com/Ikziriv/shadekit" rel="external">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -64,24 +61,24 @@ import '../styles/global.css';
     <div class="marquee nav-marquee">
         <div class="marquee-track">
           <a class="marquee-item" href="#use"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
-          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong>227 styles · 26 engines</strong> shipped</a>
+          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong><span class="js-style-count"></span> styles · <span class="js-engine-count"></span> engines</strong> shipped</a>
           <a class="marquee-item" href="https://ikziriv.com/labs"><span class="marquee-dot"></span>From the <strong>Ikziriv labs</strong> workbench</a>
           <a class="marquee-item" href="#engine"><span class="marquee-dot"></span>Frame-rate independent — <strong>60–144Hz verified</strong></a>
           <a class="marquee-item" href="#use"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
-          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong>227 styles · 26 engines</strong> shipped</a>
+          <a class="marquee-item" href="#effects"><span class="marquee-dot"></span><strong><span class="js-style-count"></span> styles · <span class="js-engine-count"></span> engines</strong> shipped</a>
         </div>
         <div class="marquee-track" aria-hidden="true">
           <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
-          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong>227 styles · 26 engines</strong> shipped</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong><span class="js-style-count"></span> styles · <span class="js-engine-count"></span> engines</strong> shipped</a>
           <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>From the <strong>Ikziriv labs</strong> workbench</a>
           <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>Frame-rate independent — <strong>60–144Hz verified</strong></a>
           <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span>New <strong>WebGPU + WebGL2 engine</strong> — open source</a>
-          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong>227 styles · 26 engines</strong> shipped</a>
+          <a class="marquee-item" tabindex="-1"><span class="marquee-dot"></span><strong><span class="js-style-count"></span> styles · <span class="js-engine-count"></span> engines</strong> shipped</a>
         </div>
       </div>
 
     <section class="hero">
-      <sk-shader style="aurora-mono" id="hero-shader"></sk-shader>
+      <sk-shader style="aurora-mono" id="hero-shader" eager></sk-shader>
       <div class="hero-veil"></div>
       <div class="hero-content">
         <div class="eyebrow" data-enter><span>Open-source engine · ID · 01</span></div>
@@ -129,17 +126,44 @@ import '../styles/global.css';
       <div class="wrap">
         <div class="section-head">
           <div class="eyebrow"><span><b>01</b> — Library</span></div>
-          <h2>227 styles. <span class="mute">26 engines.</span></h2>
+          <h2><span class="js-style-count"></span> styles. <span class="mute"><span class="js-engine-count"></span> engines.</span></h2>
           <p>
             Every style is a named preset — an engine plus a tuned uniform
             set, post-FX included. Browse by mood, then open any card for
             the live detail view: sliders, grading, and a copy-ready snippet.
           </p>
         </div>
-        <div class="lib-filters" id="lib-filters">
-          <span id="lib-count"></span>
+        <div class="lib-toolbar">
+          <div class="lib-filters" id="lib-filters"></div>
+          <div class="lib-controls">
+            <label class="lib-search" aria-label="Search styles or engines">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" />
+                <path d="m11 11 3.5 3.5" stroke-linecap="round" />
+              </svg>
+              <input id="lib-search-input" type="search" placeholder="Search style or engine…" autocomplete="off" spellcheck="false" />
+              <kbd class="lib-kbd" id="lib-kbd">/</kbd>
+              <button class="lib-clear" id="lib-search-clear" type="button" aria-label="Clear search" hidden>✕</button>
+            </label>
+            <select class="lib-select" id="lib-engine" aria-label="Filter by engine">
+              <option value="">All engines</option>
+            </select>
+            <span id="lib-count"></span>
+          </div>
         </div>
         <div class="lib-grid" id="lib-grid"></div>
+        <div class="lib-empty" id="lib-empty" hidden>
+          <p>No styles match <span id="lib-empty-query"></span>.</p>
+          <button class="fw-tab" id="lib-reset" type="button">Reset filters</button>
+        </div>
+        <div class="lib-more" id="lib-more" hidden>
+          <div class="lib-progress" aria-hidden="true"><span id="lib-progress-bar"></span></div>
+          <div class="lib-more-actions">
+            <span class="lib-more-meta" id="lib-more-meta"></span>
+            <button class="fw-tab" id="lib-load-more" type="button"></button>
+            <button class="lib-show-all" id="lib-show-all" type="button">Show all</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -211,12 +235,39 @@ import '../styles/global.css';
 
     <footer class="footer">
       <div class="wrap">
-        <span class="footer-brand">© 2026 <b>shadekit</b> — an Ikziriv project</span>
-        <div class="footer-links">
-          <a href="https://ikziriv.com">ikziriv.com</a>
-          <a href="https://ikziriv.com/labs">Labs</a>
-          <a href="https://ikziriv.com/case-studies">Case Studies</a>
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="brand" href="/" aria-label="shadekit — home">
+              <BrandMark />
+              shadekit
+            </a>
+            <p class="footer-tag">A tiny, composable shader engine for the web — one core, thin wrappers everywhere.</p>
+            <span class="footer-ver">v0.1.0 · MIT · WebGPU + WebGL2</span>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <span class="footer-head">Product</span>
+            <a href="#effects">Library</a>
+            <a href="#use">Integration</a>
+            <a href="#engine">Engine</a>
+            <a href="/docs">Docs</a>
+          </nav>
+          <nav class="footer-col" aria-label="Resources">
+            <span class="footer-head">Resources</span>
+            <a href="https://github.com/Ikziriv/shadekit" rel="external">GitHub</a>
+            <a href="https://github.com/Ikziriv/shadekit/issues" rel="external">Issues</a>
+          </nav>
+          <nav class="footer-col" aria-label="Studio">
+            <span class="footer-head">Studio</span>
+            <a href="https://ikziriv.com" rel="external">ikziriv.com</a>
+            <a href="https://ikziriv.com/labs" rel="external">Labs</a>
+            <a href="https://ikziriv.com/case-studies" rel="external">Case Studies</a>
+          </nav>
         </div>
+        <div class="footer-bar">
+          <span>© 2026 <b>shadekit</b> — an Ikziriv project</span>
+          <a href="#" class="to-top" id="to-top">Back to top ↑</a>
+        </div>
+        <div class="footer-mark" aria-hidden="true">shadekit</div>
       </div>
     </footer>
 
@@ -255,25 +306,25 @@ import '../styles/global.css';
     <script>
       import Lenis from 'lenis';
       import { defineShaderElement } from '@ikziriv/element';
-      import {
-        aurora, plasma, grid, waves, nebula, gradient,
-        ripple, kaleido, dither, beams, marble, field,
-        voronoi, caustics, metaballs, starfield, halftone,
-        contour, glitch, flowfield,
-        silk, liquid, moire, prism, particles, spiral,
-        styleNames, styleCount, styleCollections,
-      } from '@ikziriv/shaders';
+      import * as shaderExports from '@ikziriv/shaders';
       import { styles } from '@ikziriv/shaders/styles';
       import type { ShaderDefinition, UniformValue } from '@ikziriv/core';
+      import { SharedGridRenderer } from '../lib/gridRenderer';
 
-      const shaderDefs: Record<string, ShaderDefinition> = {
-        aurora, plasma, grid, waves, nebula, gradient,
-        ripple, kaleido, dither, beams, marble, field,
-        voronoi, caustics, metaballs, starfield, halftone,
-        contour, glitch, flowfield,
-        silk, liquid, moire, prism, particles, spiral,
-      };
+      const { styleNames, styleCount, styleCollections } = shaderExports;
+      const shaderDefs: Record<string, ShaderDefinition> = Object.fromEntries(
+        Object.entries(shaderExports).filter(
+          (entry): entry is [string, ShaderDefinition] =>
+            typeof entry[1] === 'object' && entry[1] !== null && 'wgsl' in entry[1] && 'glsl' in entry[1],
+        ),
+      );
       defineShaderElement(shaderDefs, { styles });
+
+      // live counts — registry is the source of truth, never goes stale
+      document.querySelectorAll('.js-style-count').forEach((el) => (el.textContent = String(styleCount)));
+      document.querySelectorAll('.js-engine-count').forEach(
+        (el) => (el.textContent = String(Object.keys(shaderDefs).length)),
+      );
 
       // cursor binder — shared so dynamically added cards get hover states
       let bindCursor: (root: ParentNode) => void = () => {};
@@ -304,6 +355,11 @@ import '../styles/global.css';
       };
       requestAnimationFrame(raf);
       document.documentElement.classList.add('lenis', 'lenis-smooth');
+
+      document.getElementById('to-top')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        lenis.scrollTo(0);
+      });
 
       // nav — condense once the page scrolls, highlight the section in view
       const nav = document.getElementById('nav');
@@ -482,47 +538,121 @@ defineShaderElement({ aurora }, { styles });
       });
 
       /* ---------- style library ---------- */
-      const COLL_ORDER = ['mono', 'ember', 'abyss', 'neon'] as const;
+      const PAGE_SIZE = 12;
+      const COLL_ORDER = ['mono', 'pearl', 'ember', 'abyss', 'neon', 'luxe', 'all'] as const;
+      const COLL_DOTS: Record<string, string> = {
+        mono: '#a1a1aa',
+        pearl: '#f4f4f5',
+        ember: '#f97316',
+        abyss: '#38bdf8',
+        neon: '#22d3ee',
+        luxe: '#e879f9',
+        all: 'linear-gradient(135deg, #f97316, #38bdf8, #e879f9)',
+      };
       const libGrid = document.getElementById('lib-grid')!;
       const filterBar = document.getElementById('lib-filters')!;
       const countEl = document.getElementById('lib-count')!;
-      let coll: string = COLL_ORDER[0];
-      let list: string[] = styleCollections[coll];
+      const searchInput = document.getElementById('lib-search-input') as HTMLInputElement;
+      const searchClear = document.getElementById('lib-search-clear')!;
+      const searchKbd = document.getElementById('lib-kbd')!;
+      const engineSelect = document.getElementById('lib-engine') as HTMLSelectElement;
+      const emptyEl = document.getElementById('lib-empty')!;
+      const emptyQueryEl = document.getElementById('lib-empty-query')!;
+      const resetBtn = document.getElementById('lib-reset')!;
+      const moreWrap = document.getElementById('lib-more')!;
+      const moreBar = document.getElementById('lib-progress-bar')!;
+      const moreMeta = document.getElementById('lib-more-meta')!;
+      const loadMoreBtn = document.getElementById('lib-load-more')!;
+      const showAllBtn = document.getElementById('lib-show-all')!;
+
+      const engineNames = Object.keys(shaderDefs).sort();
+      engineSelect.innerHTML =
+        `<option value="">All engines (${engineNames.length})</option>` +
+        engineNames.map((e) => `<option value="${e}">${e}</option>`).join('');
+
+      let coll: string = 'mono';
+      let query = '';
+      let engineFilter = '';
+      let list: string[] = [];
+      let renderedCount = 0;
+
+      const gridRenderer = new SharedGridRenderer();
+
+      const getBaseList = (c: string): string[] =>
+        c === 'all' ? styleNames : (styleCollections[c] ?? styleNames);
+
+      const computeList = () => {
+        const q = query.trim().toLowerCase();
+        list = getBaseList(coll).filter((name) => {
+          const eng = styles[name].shader;
+          if (engineFilter && eng !== engineFilter) return false;
+          if (q && !name.toLowerCase().includes(q) && !eng.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      };
 
       const renderFilters = () => {
-        filterBar.querySelectorAll('.fw-tab').forEach((t) => t.remove());
+        filterBar.innerHTML = '';
         for (const c of COLL_ORDER) {
           const b = document.createElement('button');
-          b.className = 'fw-tab';
-          b.textContent = c;
+          b.className = 'fw-tab lib-pill';
+          const n = c === 'all' ? styleCount : (styleCollections[c]?.length ?? 0);
+          b.innerHTML =
+            `<span class="lib-dot" style="background:${COLL_DOTS[c]}"></span>` +
+            `<span>${c}</span>` +
+            `<span class="lib-pill-n">${n}</span>`;
           if (c === coll) b.setAttribute('data-active', '');
           b.addEventListener('click', () => {
             coll = c;
-            list = styleCollections[c];
             renderFilters();
-            renderGrid();
+            resetGrid();
           });
-          filterBar.insertBefore(b, countEl);
+          filterBar.appendChild(b);
         }
-        countEl.textContent = `${list.length} / ${styleCount} styles`;
+        bindCursor(filterBar);
       };
 
-      const renderGrid = () => {
-        libGrid.innerHTML = '';
-        list.forEach((name, i) => {
+      const updateFooter = () => {
+        const shown = Math.min(renderedCount, list.length);
+        countEl.textContent = `${shown} / ${list.length} styles`;
+        emptyEl.hidden = list.length > 0;
+        if (list.length === 0) {
+          const desc = [query.trim(), engineFilter].filter(Boolean).join(' + ') || coll;
+          emptyQueryEl.textContent = `"${desc}"`;
+          moreWrap.hidden = true;
+          return;
+        }
+        const remaining = list.length - shown;
+        moreWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          const next = Math.min(PAGE_SIZE, remaining);
+          moreBar.style.width = `${(shown / list.length) * 100}%`;
+          moreMeta.textContent = `Showing ${shown} of ${list.length}`;
+          loadMoreBtn.textContent = `Load ${next} more`;
+        }
+      };
+
+      const appendCards = (start: number, end: number) => {
+        const frag = document.createDocumentFragment();
+        const slice = list.slice(start, end);
+        slice.forEach((name, offset) => {
+          const i = start + offset;
           const preset = styles[name];
+          const def = shaderDefs[preset.shader];
           const card = document.createElement('button');
           card.className = 'lib-card';
           card.dataset.style = name;
           card.toggleAttribute('data-hero', name === heroStyle);
           card.setAttribute('aria-label', `Open ${name}`);
           card.innerHTML =
-            `<sk-shader style="${name}"></sk-shader>` +
+            `<canvas class="lib-canvas"></canvas>` +
             `<div class="card-meta"><span class="chip">${name}</span></div>` +
             `<div class="lib-card-foot"><span>${preset.shader}</span>` +
             `<span class="lib-foot-actions"><span class="lib-hero" role="button" tabindex="0" ` +
             `title="Set as hero" aria-label="Set ${name} as hero">↑ hero</span>` +
             `<span class="lib-open">Open ↗</span></span></div>`;
+          const canvas = card.querySelector('.lib-canvas') as HTMLCanvasElement;
+          if (def) gridRenderer.add(canvas, def, preset.uniforms);
           const heroBtn = card.querySelector('.lib-hero')!;
           const applyHero = (e: Event) => {
             e.stopPropagation();
@@ -534,10 +664,67 @@ defineShaderElement({ aurora }, { styles });
             if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') applyHero(e);
           });
           card.addEventListener('click', () => openDetail(i));
-          libGrid.appendChild(card);
+          frag.appendChild(card);
         });
+        libGrid.appendChild(frag);
+        renderedCount = end;
         bindCursor(libGrid);
+        updateFooter();
       };
+
+      const resetGrid = () => {
+        computeList();
+        gridRenderer.clear();
+        libGrid.innerHTML = '';
+        renderedCount = 0;
+        appendCards(0, Math.min(PAGE_SIZE, list.length));
+      };
+
+      let searchTimer = 0;
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value;
+        const hasVal = query.length > 0;
+        searchClear.hidden = !hasVal;
+        searchKbd.hidden = hasVal;
+        clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(resetGrid, 70);
+      });
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        query = '';
+        searchClear.hidden = true;
+        searchKbd.hidden = false;
+        resetGrid();
+        searchInput.focus();
+      });
+      engineSelect.addEventListener('change', () => {
+        engineFilter = engineSelect.value;
+        resetGrid();
+      });
+      resetBtn.addEventListener('click', () => {
+        coll = 'mono';
+        query = '';
+        engineFilter = '';
+        searchInput.value = '';
+        engineSelect.value = '';
+        searchClear.hidden = true;
+        searchKbd.hidden = false;
+        renderFilters();
+        resetGrid();
+      });
+      loadMoreBtn.addEventListener('click', () => {
+        appendCards(renderedCount, Math.min(renderedCount + PAGE_SIZE, list.length));
+      });
+      showAllBtn.addEventListener('click', () => {
+        appendCards(renderedCount, list.length);
+      });
+      addEventListener('keydown', (e) => {
+        if (e.key !== '/' || !overlay.hasAttribute('hidden')) return;
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        searchInput.focus();
+      });
 
       /* ---------- detail overlay ---------- */
       const overlay = document.getElementById('sk-overlay')!;
@@ -659,6 +846,7 @@ defineShaderElement({ aurora }, { styles });
         overlay.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
         detailEl = document.createElement('sk-shader');
+        detailEl.setAttribute('eager', '');
         canvasWrap.replaceChildren(detailEl);
         applyStyle();
       };
@@ -699,7 +887,7 @@ defineShaderElement({ aurora }, { styles });
       });
 
       renderFilters();
-      renderGrid();
+      resetGrid();
     </script>
   </body>
 </html>

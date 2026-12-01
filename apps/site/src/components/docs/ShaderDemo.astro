@@ -8,26 +8,21 @@ interface Props {
 const { style, height = '18rem' } = Astro.props;
 ---
 <div class="sk-demo" style={`height:${height}`}>
-  <sk-shader style={style}></sk-shader>
+  <sk-shader style={style} eager></sk-shader>
 </div>
 
 <script>
   import { defineShaderElement } from '@ikziriv/element';
-  import {
-    aurora, plasma, grid, waves, nebula, gradient,
-    ripple, kaleido, dither, beams, marble, field,
-    voronoi, caustics, metaballs, starfield, halftone,
-    contour, glitch, flowfield,
-  } from '@ikziriv/shaders';
+  import * as shaderExports from '@ikziriv/shaders';
   import { styles } from '@ikziriv/shaders/styles';
   import type { ShaderDefinition } from '@ikziriv/core';
 
-  const shaderDefs: Record<string, ShaderDefinition> = {
-    aurora, plasma, grid, waves, nebula, gradient,
-    ripple, kaleido, dither, beams, marble, field,
-    voronoi, caustics, metaballs, starfield, halftone,
-    contour, glitch, flowfield,
-  };
+  const shaderDefs: Record<string, ShaderDefinition> = Object.fromEntries(
+    Object.entries(shaderExports).filter(
+      (entry): entry is [string, ShaderDefinition] =>
+        typeof entry[1] === 'object' && entry[1] !== null && 'wgsl' in entry[1] && 'glsl' in entry[1],
+    ),
+  );
   defineShaderElement(shaderDefs, { styles });
 </script>
 

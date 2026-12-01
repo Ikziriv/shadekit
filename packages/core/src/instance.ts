@@ -34,6 +34,7 @@ export class ShaderInstance {
   private rafTick = (time: number, dt: number) => this.tick(time, dt);
 
   private ro?: ResizeObserver;
+  private onPointerEnter?: () => void;
   private onPointerMove?: (e: PointerEvent) => void;
   private onPointerDown?: (e: PointerEvent) => void;
   private onPointerUp?: () => void;
@@ -148,11 +149,17 @@ export class ShaderInstance {
       // Rect comes from cached document coords — one layout read per
       // scroll tick (or resize) instead of one per pointer event.
       const toUv = (e: PointerEvent, out: { x: number; y: number }): boolean => {
-        if (getScrollTick() !== this.rectStamp) this.refreshRect();
+        if (getScrollTick() !== this.rectStamp || this.elW <= 1) this.refreshRect();
         out.x = (e.clientX - (this.docLeft - getScrollX())) / this.elW;
         out.y = 1 - (e.clientY - (this.docTop - getScrollY())) / this.elH;
         return out.x >= 0 && out.x <= 1 && out.y >= 0 && out.y <= 1;
       };
+      // Refresh cached rect on pointerenter so layout shifts (tab switches,
+      // font loads, dynamic grids) never leave stale hit-test coordinates.
+      this.onPointerEnter = () => {
+        this.refreshRect();
+      };
+      this.canvas.addEventListener('pointerenter', this.onPointerEnter, { passive: true });
       this.onPointerMove = (e: PointerEvent) => {
         this.hoverTarget = toUv(e, this.pointerTarget) ? 1 : 0;
       };
@@ -341,6 +348,7 @@ export class ShaderInstance {
     removeTicker(this.rafTick);
     unobserveVisibility(this.canvas);
     this.ro?.disconnect();
+    if (this.onPointerEnter) this.canvas.removeEventListener('pointerenter', this.onPointerEnter);
     if (this.onPointerMove) removeEventListener('pointermove', this.onPointerMove);
     if (this.onPointerDown) removeEventListener('pointerdown', this.onPointerDown);
     if (this.onPointerUp) {

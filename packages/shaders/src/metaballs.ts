@@ -1,4 +1,5 @@
 import type { ShaderDefinition } from '@ikziriv/core';
+import { GLSL_INTERACT, WGSL_INTERACT } from './lib/interact.js';
 
 export const metaballs: ShaderDefinition = {
   name: 'metaballs',
@@ -8,6 +9,7 @@ export const metaballs: ShaderDefinition = {
     color: { size: 3, default: [0.55, 0.6, 0.85] },
   },
   wgsl: /* wgsl */ `
+${WGSL_INTERACT}
 @fragment
 fn fs_main(in: VertexOutput) -> @location(0) vec4f {
   let aspect = uni.resolution.x / uni.resolution.y;
@@ -34,10 +36,13 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4f {
   var col = vec3f(0.02, 0.02, 0.03);
   col += uni.color.xyz * rim * 0.35;
   col += uni.color.xyz * body * (0.75 + field * 0.06);
+  let p = vec4f((uni.pulse.xy - 0.5) * vec2f(aspect, 1.0), uni.pulse.zw);
+  col += uni.color.xyz * sk_pulse(uv, p, 0.9, 0.14) * 0.4;
   return vec4f(col, 1.0);
 }
 `,
   glsl: /* glsl */ `
+${GLSL_INTERACT}
 void main() {
   float aspect = u_resolution.x / u_resolution.y;
   vec2 uv = (v_uv - 0.5) * vec2(aspect, 1.0);
@@ -63,6 +68,8 @@ void main() {
   vec3 col = vec3(0.02, 0.02, 0.03);
   col += u_color.xyz * rim * 0.35;
   col += u_color.xyz * body * (0.75 + field * 0.06);
+  vec4 p = vec4((u_pulse.xy - 0.5) * vec2(aspect, 1.0), u_pulse.zw);
+  col += u_color.xyz * sk_pulse(uv, p, 0.9, 0.14) * 0.4;
   o_color = vec4(col, 1.0);
 }
 `,
