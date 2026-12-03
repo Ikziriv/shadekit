@@ -32,7 +32,7 @@ export function defineShaderElement(
   options: { tag?: string; styles?: Record<string, ShaderStyleLike> } & ShaderOptions = {},
 ): void {
   const { tag = 'sk-shader', styles, ...instanceOptions } = options;
-  if (customElements.get(tag)) return;
+  if (typeof customElements === 'undefined' || customElements.get(tag)) return;
 
   const uniformAttrs = new Set<string>(['postfx', 'postfx2']);
   for (const def of Object.values(shaders)) {
