@@ -62,3 +62,22 @@ instance.updateUniforms({ speed: 0.4 });
 
 This is the same instance the element and React wrappers drive —
 see [`@ikziriv/core`](/docs/packages/core/).
+
+## With Rust (`wgpu`)
+
+```bash
+cargo add shadekit
+```
+
+```rust
+use shadekit::{find_shader, find_style, UniformBuffer, WGSL_VERTEX};
+
+let style = find_style("ferro-cobalt").unwrap();
+let shader = find_shader(style.shader).unwrap();
+let mut uniforms = UniformBuffer::from_style(shader, style);
+uniforms.set_resolution(1280.0, 720.0, 2.0);
+uniforms.set_time(1.0, 0.016);
+// queue.write_buffer(&buf, 0, uniforms.as_bytes());
+```
+
+See [`shadekit` (Rust)](/docs/packages/rust/) for the full `wgpu` setup.

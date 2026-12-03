@@ -185,6 +185,7 @@ import BrandMark from '../components/BrandMark.astro';
           <button class="fw-tab" data-fw="vue">Vue</button>
           <button class="fw-tab" data-fw="solid">Solid</button>
           <button class="fw-tab" data-fw="astro">Astro / HTML</button>
+          <button class="fw-tab" data-fw="rust">Rust</button>
         </div>
         <div class="code-panel">
           <div class="code-head">
@@ -291,6 +292,7 @@ import BrandMark from '../components/BrandMark.astro';
             <button class="fw-tab" data-fw="html" data-active>HTML</button>
             <button class="fw-tab" data-fw="react">React</button>
             <button class="fw-tab" data-fw="svelte">Svelte</button>
+            <button class="fw-tab" data-fw="rust">Rust</button>
             <button class="copy-btn" id="detail-copy">copy</button>
           </div>
           <div class="code-panel sk-code"><pre id="detail-code"></pre></div>
@@ -509,6 +511,15 @@ defineShaderElement({ aurora }, { styles });
 &lt;/script&gt;
 
 &lt;sk-shader shader="aurora" speed="0.4"&gt;&lt;/sk-shader&gt;`,
+        rust: `<span class="c">// Rust (wgpu / iced / egui / bevy) — cargo add shadekit</span>
+<span class="s">use</span> shadekit::{find_shader, find_style, UniformBuffer, WGSL_VERTEX};
+
+<span class="s">let</span> style = find_style(<span class="s">"aurora-ember"</span>).unwrap();
+<span class="s">let</span> shader = find_shader(style.shader).unwrap();
+<span class="s">let mut</span> uniforms = UniformBuffer::from_style(shader, style);
+uniforms.set_resolution(1280.0, 720.0, 2.0);
+uniforms.set_time(elapsed_secs, dt_secs);
+<span class="c">// queue.write_buffer(&amp;buf, 0, uniforms.as_bytes());</span>`,
       };
 
       const pre = document.getElementById('fw-code');
@@ -822,6 +833,11 @@ defineShaderElement({ aurora }, { styles });
         html: `<sk-shader style="${name}"></sk-shader>`,
         react: `import { Shader } from '@ikziriv/react';\nimport { ${eng} } from '@ikziriv/shaders/${eng}';\n\n<Shader\n  shader={${eng}}\n  uniforms={${JSON.stringify(uni)}}\n/>`,
         svelte: `<script>\n  import { onMount } from 'svelte';\n  import { defineShaderElement } from '@ikziriv/element';\n  import { ${eng} } from '@ikziriv/shaders/${eng}';\n  import { styles } from '@ikziriv/shaders/styles';\n  onMount(() => defineShaderElement({ ${eng} }, { styles }));\n<\/script>\n\n<sk-shader style="${name}"><\/sk-shader>`,
+        rust: `use shadekit::{find_shader, find_style, UniformBuffer, WGSL_VERTEX};\n\nlet style = find_style("${name}").unwrap();\nlet shader = find_shader(style.shader).unwrap();\nlet mut uniforms = UniformBuffer::from_style(shader, style);\n${Object.entries(uni).map(([k, v]) => {
+          const arr = Array.isArray(v) ? [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0, v[3] ?? 0] : [Number(v), 0, 0, 0];
+          const fmt = arr.map((n) => (Number.isInteger(n) ? `${n}.0` : String(n))).join(', ');
+          return `uniforms.set_uniform("${k}", [${fmt}]);`;
+        }).join('\n')}\n// queue.write_buffer(&buf, 0, uniforms.as_bytes());`,
       });
 
       const setSnippet = (fw: string) => {
