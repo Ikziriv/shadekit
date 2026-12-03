@@ -1,0 +1,27 @@
+name: crates
+
+on:
+  push:
+    tags:
+      - 'crate-v*'
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Test & Clippy
+        working-directory: crates/shadekit
+        run: |
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+      - name: Publish to crates.io
+        working-directory: crates/shadekit
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish

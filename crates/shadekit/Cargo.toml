@@ -1,0 +1,15 @@
+[package]
+name = "shadekit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Composable GPU shader animations (WGSL) with vec4-aligned uniform packing for wgpu, iced, egui, bevy, and WASM"
+repository = "https://github.com/Ikziriv/shadekit"
+homepage = "https://shade.ikziriv.com"
+documentation = "https://docs.rs/shadekit"
+readme = "../../README.md"
+keywords = ["shader", "wgsl", "wgpu", "webgpu", "animation"]
+categories = ["graphics", "rendering", "no-std"]
+
+[dependencies]
