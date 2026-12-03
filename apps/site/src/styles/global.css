@@ -534,6 +534,25 @@ code, pre, kbd { font-family: var(--font-mono); }
   border-block: 1px solid var(--line-soft);
 }
 
+/* ---------- studio CTA ---------- */
+.cta {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line-soft);
+}
+.cta sk-shader { position: absolute; inset: 0; }
+.cta-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg) 2%, transparent 40%),
+    linear-gradient(to bottom, var(--bg) 2%, transparent 40%),
+    radial-gradient(ellipse 85% 90% at 50% 50%, transparent 25%, var(--bg) 135%);
+}
+.cta-head { position: relative; margin-bottom: 0; }
+.cta-actions { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+
 /* ---------- gallery ---------- */
 .gallery {
   display: grid;

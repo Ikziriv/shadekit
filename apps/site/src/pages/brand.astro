@@ -1,0 +1,1050 @@
+---
+import '../styles/global.css';
+import BrandMark from '../components/BrandMark.astro';
+---
+
+<html lang="en" class="dark" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <title>Brand studio — shadekit · Ikziriv</title>
+    <meta
+      name="description"
+      content="Compose downloadable shadekit posters — pick a shader style, set your text, export PNG or MP4 for LinkedIn, X, Threads, Instagram and TikTok."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="shadekit — brand studio" />
+    <meta
+      property="og:description"
+      content="Live shader posters, rendered locally. PNG and MP4 export for every social format."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="brand-page">
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a class="brand" href="/" aria-label="shadekit — home">
+            <BrandMark />
+            shadekit
+          </a>
+          <a class="by" href="https://ikziriv.com" rel="external">by Ikziriv</a>
+          <span class="nav-ver">brand studio</span>
+        </div>
+        <div class="nav-links">
+          <a href="/"><span class="nav-num">←</span>Home</a>
+          <a href="/docs">Docs<span class="nav-ext" aria-hidden="true">↗</span></a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a class="nav-cta" href="https://github.com/Ikziriv/shadekit" rel="external">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap studio-wrap">
+      <header class="studio-head">
+        <div class="eyebrow"><span><b>Brand</b> — Poster studio</span></div>
+        <h1>Your next post, <span class="mute">rendered by a shader.</span></h1>
+        <p>
+          Pick a style, set two lines of text, export. Everything renders locally
+          at exact social pixels — nothing leaves your browser.
+        </p>
+      </header>
+
+      <div class="studio">
+        <figure class="stage" aria-label="Poster preview">
+          <div class="stage-frame" id="stage">
+            <div class="stage-matte" id="stage-matte">
+              <div class="poster-box" id="poster-box">
+                <div class="safe-area" id="safe-area" data-fmt="1x1" hidden>
+                  <div class="safe-top"><span>app ui</span></div>
+                  <div class="safe-bottom"><span>app ui</span></div>
+                  <div class="safe-title"><span>title safe</span></div>
+                </div>
+                <div class="loop-bar" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="stage-meta">
+            <span class="chip" id="meta-style">aurora-mono</span>
+            <span class="chip" id="meta-dims">1080 × 1080</span>
+            <span class="chip chip-rec" id="meta-rec" hidden>● rec</span>
+            <span class="meta-tools">
+              <button class="chip chip-btn" id="tool-safe" type="button" aria-pressed="false">safe</button>
+              <button class="chip chip-btn" id="tool-zoom" type="button">100%</button>
+              <button class="chip chip-btn" id="tool-preview" type="button">⤢ preview</button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <aside class="rail">
+          <div class="rail-group">
+            <span class="rail-label">Style</span>
+            <div class="moods" id="moods" role="tablist" aria-label="Filter styles by mood"></div>
+            <div class="style-row">
+              <label class="lib-search rail-search" aria-label="Search styles">
+                <input id="style-search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" />
+              </label>
+              <select class="lib-select" id="style-select" aria-label="Poster style"></select>
+              <button class="fw-tab" id="style-shuffle" type="button" title="Random style">shuffle</button>
+            </div>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Text</span>
+            <input class="rail-input" id="text-headline" type="text" value="Shader animations." maxlength="80" placeholder="Headline" />
+            <input class="rail-input" id="text-subline" type="text" value="Any framework." maxlength="80" placeholder="Subline" />
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Type</span>
+            <select class="lib-select" id="font-select" aria-label="Font family"></select>
+            <input id="font-file" type="file" accept=".woff2,.woff,.otf,.ttf" hidden />
+            <button class="fw-tab" id="font-pick" type="button">Upload font (premium)</button>
+            <label class="media-ctl">
+              <span>size</span>
+              <input id="type-size" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+            </label>
+            <label class="media-ctl">
+              <span>tracking</span>
+              <input id="type-tracking" type="range" min="-0.05" max="0.3" step="0.01" value="0" />
+            </label>
+            <label class="media-ctl">
+              <span>leading</span>
+              <input id="type-leading" type="range" min="0.9" max="1.6" step="0.02" value="1.08" />
+            </label>
+            <label class="media-ctl">
+              <span>position</span>
+              <input id="type-pos" type="range" min="-1" max="1" step="0.05" value="0" />
+            </label>
+            <span class="rail-hint">Pro fonts stream from Google on pick. Uploaded fonts stay local.</span>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Image</span>
+            <input id="img-file" type="file" accept="image/*" hidden />
+            <button class="fw-tab" id="img-pick" type="button">Upload image</button>
+            <div class="media-panel" id="media-panel" hidden>
+              <div class="media-thumb">
+                <img id="img-thumb" alt="Uploaded image preview" />
+                <span class="media-name" id="img-name"></span>
+                <button class="media-remove" id="img-remove" type="button" aria-label="Remove image">✕</button>
+              </div>
+              <div class="frameworks" id="img-mode">
+                <button class="fw-tab" data-mode="background" data-active type="button">background</button>
+                <button class="fw-tab" data-mode="logo" type="button">logo</button>
+              </div>
+              <label class="media-ctl">
+                <span>opacity</span>
+                <input id="img-opacity" type="range" min="0" max="1" step="0.05" value="0.85" />
+              </label>
+              <select class="lib-select" id="img-blend" aria-label="Blend mode">
+                <option value="source-over">normal</option>
+                <option value="overlay">overlay</option>
+                <option value="soft-light">soft light</option>
+                <option value="screen">screen</option>
+                <option value="multiply">multiply</option>
+              </select>
+            </div>
+            <span class="rail-hint">Composites onto the poster — never uploaded anywhere.</span>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Format</span>
+            <div class="frameworks" id="formats"></div>
+            <span class="rail-hint" id="format-hint"></span>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Export</span>
+            <div class="export-row">
+              <button class="fw-tab" id="exp-png" type="button">PNG</button>
+              <button class="fw-tab" id="exp-video" type="button">MP4 video</button>
+              <select class="lib-select" id="video-len" aria-label="Video length">
+                <option value="4">4s</option>
+                <option value="6" selected>6s</option>
+                <option value="8">8s</option>
+              </select>
+            </div>
+            <span class="rail-hint" id="export-status">Renders at full export resolution.</span>
+          </div>
+
+          <div class="rail-group">
+            <span class="rail-label">Publish</span>
+            <button class="fw-tab" id="share-native" type="button">Share poster…</button>
+            <div class="share-links">
+              <a id="share-x" target="_blank" rel="noopener">X</a>
+              <a id="share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+              <a id="share-threads" target="_blank" rel="noopener">Threads</a>
+            </div>
+            <span class="rail-hint">
+              Mobile share attaches the PNG directly. On desktop, download first,
+              then attach it in the composer. TikTok &amp; Stories: post the MP4 from the app.
+            </span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Fullscreen poster preview">
+      <div class="pv-chrome">
+        <span class="chip" id="pv-style">—</span>
+        <span class="chip" id="pv-dims">—</span>
+        <span class="chip" id="pv-fmt">—</span>
+        <span class="pv-spacer"></span>
+        <button class="chip chip-btn" id="pv-safe" type="button">safe</button>
+        <button class="chip chip-btn" id="pv-zoom" type="button">100%</button>
+        <button class="chip chip-btn" id="pv-close" type="button">esc ✕</button>
+      </div>
+      <div class="pv-stage" id="pv-stage"></div>
+      <div class="pv-actions">
+        <span class="pv-status" id="pv-status">What you see is what exports — same canvas.</span>
+        <button class="fw-tab" id="pv-png" type="button">Download PNG</button>
+        <button class="fw-tab" id="pv-mp4" type="button">Export MP4</button>
+      </div>
+    </div>
+
+    <script>
+      import * as shaderExports from '@ikziriv/shaders';
+      import { styles, styleNames, styleCollections } from '@ikziriv/shaders/styles';
+      import type { ShaderDefinition } from '@ikziriv/core';
+      import { PosterRenderer, downloadBlob, defaultPosterType, type PosterText, type PosterImageLayer } from '../lib/poster';
+      import { FONTS, ensureFont, type PosterFont } from '../lib/fonts';
+
+      const shaderDefs: Record<string, ShaderDefinition> = Object.fromEntries(
+        Object.entries(shaderExports).filter(
+          (entry): entry is [string, ShaderDefinition] =>
+            typeof entry[1] === 'object' && entry[1] !== null && 'wgsl' in entry[1] && 'glsl' in entry[1],
+        ),
+      );
+
+      const FORMATS = [
+        { id: '1x1', w: 1080, h: 1080, label: '1:1', hint: 'X · Threads · LinkedIn · IG feed' },
+        { id: '4x5', w: 1080, h: 1350, label: '4:5', hint: 'IG feed · Threads' },
+        { id: '9x16', w: 1080, h: 1920, label: '9:16', hint: 'Stories · TikTok · Reels' },
+        { id: '16x9', w: 1920, h: 1080, label: '16:9', hint: 'LinkedIn · X landscape' },
+      ] as const;
+
+      const text: PosterText = {
+        headline: 'Shader animations.',
+        subline: 'Any framework.',
+        url: 'shade.ikziriv.com',
+        credit: 'by Ikziriv',
+      };
+
+      let styleName = 'aurora-mono';
+      let format: (typeof FORMATS)[number] = FORMATS[0];
+      let mood = 'all';
+      let query = '';
+      let visibleStyles: string[] = [];
+
+      const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+      const stage = $('stage');
+      const matte = $('stage-matte');
+      const posterBox = $('poster-box');
+      const safeArea = $('safe-area');
+      const metaStyle = $('meta-style');
+      const metaDims = $('meta-dims');
+      const metaRec = $('meta-rec');
+      const styleSelect = $('style-select') as unknown as HTMLSelectElement;
+      const statusEl = $('export-status');
+      const pvStatus = $('pv-status');
+      const pngBtn = $('exp-png') as unknown as HTMLButtonElement;
+      const videoBtn = $('exp-video') as unknown as HTMLButtonElement;
+      const lenSelect = $('video-len') as unknown as HTMLSelectElement;
+      const shareBtn = $('share-native') as unknown as HTMLButtonElement;
+
+      const preset = styles[styleName];
+      const renderer = new PosterRenderer(shaderDefs[preset.shader], preset.uniforms, text);
+      renderer.resize(format.w, format.h);
+      posterBox.prepend(renderer.canvas);
+
+      const setStatus = (msg: string) => {
+        statusEl.textContent = msg;
+        pvStatus.textContent = msg;
+      };
+
+      function currentStyles(): string[] {
+        const pool = mood === 'all' ? styleNames : [...new Set(styleCollections[mood] ?? [])];
+        const q = query.trim().toLowerCase();
+        return q ? pool.filter((n) => n.toLowerCase().includes(q)) : pool;
+      }
+
+      function rebuildStyles(keep = styleName): void {
+        visibleStyles = currentStyles();
+        styleSelect.replaceChildren(
+          ...visibleStyles.map((n) => {
+            const o = document.createElement('option');
+            o.value = n;
+            o.textContent = n;
+            return o;
+          }),
+        );
+        styleSelect.value = visibleStyles.includes(keep) ? keep : visibleStyles[0];
+        applyStyle(styleSelect.value);
+      }
+
+      function applyStyle(name: string): void {
+        if (!name || !styles[name]) return;
+        styleName = name;
+        metaStyle.textContent = name;
+        $('pv-style').textContent = name;
+        const p = styles[name];
+        renderer.setStyle(shaderDefs[p.shader], p.uniforms);
+      }
+
+      // Mood chips
+      const moodsEl = $('moods');
+      for (const m of ['all', ...Object.keys(styleCollections)]) {
+        const b = document.createElement('button');
+        b.className = 'chip chip-btn';
+        b.type = 'button';
+        b.textContent = m;
+        if (m === mood) b.setAttribute('data-active', '');
+        b.addEventListener('click', () => {
+          mood = m;
+          moodsEl.querySelectorAll('.chip-btn').forEach((c) => c.removeAttribute('data-active'));
+          b.setAttribute('data-active', '');
+          rebuildStyles();
+        });
+        moodsEl.appendChild(b);
+      }
+
+      $('style-search').addEventListener('input', (e) => {
+        query = (e.target as HTMLInputElement).value;
+        rebuildStyles();
+      });
+      styleSelect.addEventListener('change', () => applyStyle(styleSelect.value));
+      $('style-shuffle').addEventListener('click', () => {
+        const pool = visibleStyles.length ? visibleStyles : styleNames;
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        styleSelect.value = next;
+        applyStyle(next);
+      });
+
+      // Text inputs
+      const bindText = (id: string, key: 'headline' | 'subline') =>
+        $(id).addEventListener('input', (e) => {
+          text[key] = (e.target as HTMLInputElement).value;
+          renderer.setText(text);
+        });
+      bindText('text-headline', 'headline');
+      bindText('text-subline', 'subline');
+
+      // Type — font picker (free / pro / uploaded), size, tracking, leading, position.
+      const type = defaultPosterType();
+      const fontSelect = $('font-select') as unknown as HTMLSelectElement;
+      const fontFile = $('font-file') as unknown as HTMLInputElement;
+      const fontById = new Map(FONTS.map((f) => [f.id, f]));
+
+      for (const [label, tier] of [['Free', 'free'], ['Professional', 'pro']] as const) {
+        const group = document.createElement('optgroup');
+        group.label = label;
+        for (const f of FONTS.filter((x) => x.tier === tier)) {
+          const o = document.createElement('option');
+          o.value = f.id;
+          o.textContent = f.label;
+          group.appendChild(o);
+        }
+        fontSelect.appendChild(group);
+      }
+      const userFontGroup = document.createElement('optgroup');
+      userFontGroup.label = 'Premium — your fonts';
+      userFontGroup.hidden = true;
+      fontSelect.appendChild(userFontGroup);
+      fontSelect.value = 'inter';
+      renderer.setType(type);
+
+      fontSelect.addEventListener('change', async () => {
+        const f = fontById.get(fontSelect.value);
+        if (!f) return;
+        try {
+          setStatus(`Loading ${f.label}…`);
+          await ensureFont(f);
+          type.display = f.family;
+          renderer.setType(type);
+          setStatus(`Font — ${f.label}.`);
+        } catch {
+          setStatus(`Could not load ${f.label}.`);
+        }
+      });
+
+      let userFontCount = 0;
+      $('font-pick').addEventListener('click', () => fontFile.click());
+      fontFile.addEventListener('change', async () => {
+        const file = fontFile.files?.[0];
+        fontFile.value = '';
+        if (!file) return;
+        try {
+          const id = `user-font-${++userFontCount}`;
+          const face = new FontFace(id, await file.arrayBuffer());
+          await face.load();
+          document.fonts.add(face);
+          const f: PosterFont = {
+            id,
+            label: file.name.replace(/\.\w+$/, ''),
+            tier: 'user',
+            family: `"${id}"`,
+            weights: [],
+          };
+          fontById.set(id, f);
+          const o = document.createElement('option');
+          o.value = id;
+          o.textContent = f.label;
+          userFontGroup.appendChild(o);
+          userFontGroup.hidden = false;
+          fontSelect.value = id;
+          type.display = f.family;
+          renderer.setType(type);
+          setStatus(`Font "${f.label}" loaded.`);
+        } catch {
+          setStatus('Could not decode that font file.');
+        }
+      });
+
+      const bindType = (id: string, key: 'scale' | 'tracking' | 'lineHeight' | 'offsetY') =>
+        $(id).addEventListener('input', (e) => {
+          type[key] = Number((e.target as HTMLInputElement).value);
+          renderer.setType(type);
+        });
+      bindType('type-size', 'scale');
+      bindType('type-tracking', 'tracking');
+      bindType('type-leading', 'lineHeight');
+      bindType('type-pos', 'offsetY');
+
+      // Image layer — decoded once, then composited on the poster canvas.
+      // Blend applies to 'background' only; 'logo' always draws normally.
+      const fileInput = $('img-file') as unknown as HTMLInputElement;
+      const mediaPanel = $('media-panel');
+      const imgPick = $('img-pick') as unknown as HTMLButtonElement;
+      const imgThumb = $('img-thumb') as unknown as HTMLImageElement;
+      const imgName = $('img-name');
+      const imgModeEl = $('img-mode');
+      const imgOpacity = $('img-opacity') as unknown as HTMLInputElement;
+      const imgBlend = $('img-blend') as unknown as HTMLSelectElement;
+      let imageLayer: PosterImageLayer | null = null;
+      let thumbUrl = '';
+
+      const syncImageUI = () => {
+        mediaPanel.hidden = !imageLayer;
+        imgPick.textContent = imageLayer ? 'Replace image' : 'Upload image';
+        imgBlend.hidden = imageLayer?.mode === 'logo';
+      };
+      imgPick.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        fileInput.value = '';
+        if (!file) return;
+        try {
+          const bitmap = await createImageBitmap(file);
+          imageLayer = {
+            bitmap,
+            mode: imageLayer?.mode ?? 'background',
+            opacity: imageLayer?.opacity ?? 0.85,
+            blend: imageLayer?.blend ?? 'source-over',
+          };
+          renderer.setImageLayer(imageLayer);
+          if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+          thumbUrl = URL.createObjectURL(file);
+          imgThumb.src = thumbUrl;
+          imgName.textContent = file.name;
+          setStatus(`Image loaded — ${file.name}.`);
+        } catch {
+          setStatus('Could not decode that image.');
+        }
+        syncImageUI();
+      });
+      $('img-remove').addEventListener('click', () => {
+        imageLayer = null;
+        renderer.setImageLayer(null);
+        if (thumbUrl) {
+          URL.revokeObjectURL(thumbUrl);
+          thumbUrl = '';
+        }
+        imgThumb.removeAttribute('src');
+        syncImageUI();
+      });
+      imgModeEl.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.fw-tab') as HTMLElement | null;
+        if (!btn || !imageLayer) return;
+        imgModeEl.querySelectorAll('.fw-tab').forEach((t) => t.removeAttribute('data-active'));
+        btn.setAttribute('data-active', '');
+        imageLayer.mode = btn.dataset.mode as 'background' | 'logo';
+        renderer.setImageLayer(imageLayer);
+        syncImageUI();
+      });
+      imgOpacity.addEventListener('input', () => {
+        if (!imageLayer) return;
+        imageLayer.opacity = Number(imgOpacity.value);
+        renderer.setImageLayer(imageLayer);
+      });
+      imgBlend.addEventListener('change', () => {
+        if (!imageLayer) return;
+        imageLayer.blend = imgBlend.value as GlobalCompositeOperation;
+        renderer.setImageLayer(imageLayer);
+      });
+
+      // Format tabs
+      const formatsEl = $('formats');
+      const applyFormat = (f: (typeof FORMATS)[number], btn?: HTMLElement) => {
+        format = f;
+        formatsEl.querySelectorAll('.fw-tab').forEach((c) => c.removeAttribute('data-active'));
+        (btn ?? [...formatsEl.children].find((c) => c.textContent === f.label))?.setAttribute(
+          'data-active',
+          '',
+        );
+        renderer.resize(f.w, f.h);
+        metaDims.textContent = `${f.w} × ${f.h}`;
+        $('pv-dims').textContent = `${f.w} × ${f.h}`;
+        $('pv-fmt').textContent = f.label;
+        $('format-hint').textContent = f.hint;
+        safeArea.dataset.fmt = f.id;
+        layoutPoster();
+      };
+      for (const f of FORMATS) {
+        const b = document.createElement('button');
+        b.className = 'fw-tab';
+        b.type = 'button';
+        b.textContent = f.label;
+        if (f === format) b.setAttribute('data-active', '');
+        b.addEventListener('click', () => applyFormat(f, b));
+        formatsEl.appendChild(b);
+      }
+      $('format-hint').textContent = format.hint;
+
+      // Stage layout — poster-box is sized to letterbox-fit its current host
+      // (stage matte or the fullscreen preview stage), or to true pixels at 100%.
+      let zoomed = false;
+      let previewOpen = false;
+      const pv = $('pv');
+      const pvStage = $('pv-stage');
+      const pvSafe = $('pv-safe') as unknown as HTMLButtonElement;
+      const pvZoom = $('pv-zoom') as unknown as HTMLButtonElement;
+      const pvPng = $('pv-png') as unknown as HTMLButtonElement;
+      const pvMp4 = $('pv-mp4') as unknown as HTMLButtonElement;
+      const toolSafe = $('tool-safe') as unknown as HTMLButtonElement;
+      const toolZoom = $('tool-zoom') as unknown as HTMLButtonElement;
+
+      function layoutPoster(): void {
+        const host = posterBox.parentElement;
+        if (!host) return;
+        const cw = host.clientWidth - 48;
+        const ch = host.clientHeight - 48;
+        const s = zoomed ? 1 : Math.min(cw / format.w, ch / format.h);
+        posterBox.style.width = `${format.w * Math.max(0.05, s)}px`;
+        posterBox.style.height = `${format.h * Math.max(0.05, s)}px`;
+        host.classList.toggle('scrollable', zoomed);
+      }
+
+      function setZoom(on: boolean): void {
+        zoomed = on;
+        toolZoom.textContent = on ? 'fit' : '100%';
+        pvZoom.textContent = toolZoom.textContent;
+        layoutPoster();
+      }
+
+      function openPreview(): void {
+        previewOpen = true;
+        pv.hidden = false;
+        pvStage.appendChild(posterBox);
+        document.body.classList.add('pv-locked');
+        $('pv-style').textContent = styleName;
+        $('pv-dims').textContent = `${format.w} × ${format.h}`;
+        $('pv-fmt').textContent = format.label;
+        pvPng.focus();
+        layoutPoster();
+      }
+
+      function closePreview(): void {
+        previewOpen = false;
+        pv.hidden = true;
+        matte.appendChild(posterBox);
+        document.body.classList.remove('pv-locked');
+        layoutPoster();
+      }
+
+      function setSafe(on: boolean): void {
+        safeArea.hidden = !on;
+        toolSafe.setAttribute('aria-pressed', String(on));
+        toolSafe.toggleAttribute('data-active', on);
+        pvSafe.toggleAttribute('data-active', on);
+      }
+
+      $('tool-preview').addEventListener('click', openPreview);
+      $('pv-close').addEventListener('click', closePreview);
+      pv.addEventListener('click', (e) => {
+        if (e.target === pv || e.target === pvStage) closePreview();
+      });
+      toolSafe.addEventListener('click', () => setSafe(safeArea.hidden));
+      pvSafe.addEventListener('click', () => setSafe(safeArea.hidden));
+      toolZoom.addEventListener('click', () => setZoom(!zoomed));
+      pvZoom.addEventListener('click', () => setZoom(!zoomed));
+      stage.addEventListener('dblclick', openPreview);
+      new ResizeObserver(() => layoutPoster()).observe(matte);
+      new ResizeObserver(() => layoutPoster()).observe(pvStage);
+
+      // Loop indicator — a thin bar cycling at the chosen video length so the
+      // "loop point" of the export is visible while previewing.
+      const loopBar = posterBox.querySelector<HTMLElement>('.loop-bar')!;
+      const setLoop = () => loopBar.style.setProperty('--loop-dur', `${lenSelect.value}s`);
+      lenSelect.addEventListener('change', setLoop);
+      setLoop();
+
+      // Keyboard: p preview, f cycle format, r shuffle, esc close.
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (e.key === 'Escape' && previewOpen) return closePreview();
+        if (e.key === 'p') return previewOpen ? closePreview() : openPreview();
+        if (e.key === 'f') {
+          const next = FORMATS[(FORMATS.indexOf(format) + 1) % FORMATS.length];
+          return applyFormat(next);
+        }
+        if (e.key === 'r') return $('style-shuffle').click();
+      });
+
+      const filename = (ext: string) => `shadekit-${styleName}-${format.id}.${ext}`;
+
+      function busy(on: boolean): void {
+        pngBtn.disabled = on;
+        videoBtn.disabled = on;
+        pvPng.disabled = on;
+        pvMp4.disabled = on;
+        metaRec.hidden = !on;
+      }
+
+      pngBtn.addEventListener('click', async () => {
+        busy(true);
+        try {
+          const blob = await renderer.exportPng();
+          downloadBlob(blob, filename('png'));
+          setStatus(`Saved ${filename('png')} — ${format.w}×${format.h}.`);
+        } catch (e) {
+          setStatus(`PNG export failed: ${(e as Error).message}`);
+        } finally {
+          busy(false);
+        }
+      });
+
+      const exportMp4 = async () => {
+        busy(true);
+        const seconds = Number(lenSelect.value) || 6;
+        try {
+          let mp4: Blob | null = null;
+          try {
+            mp4 = await renderer.recordMp4(seconds, 30, (p) =>
+              setStatus(`Encoding MP4… ${Math.round(p * 100)}%`),
+            );
+          } catch {
+            // VideoEncoder exists but can't encode here (no H.264 support,
+            // GPU-less env) — fall through to MediaRecorder instead of failing.
+          }
+          if (mp4) {
+            downloadBlob(mp4, filename('mp4'));
+            setStatus(`Saved ${filename('mp4')} — ${seconds}s @ 30fps.`);
+          } else {
+            setStatus(`Recording ${seconds}s… (MediaRecorder fallback)`);
+            const { blob, ext } = await renderer.recordStream(seconds);
+            downloadBlob(blob, filename(ext));
+            setStatus(`Saved ${filename(ext)} — MP4 encode isn't supported in this browser.`);
+          }
+        } catch (e) {
+          setStatus(`Video export failed: ${(e as Error).message}`);
+        } finally {
+          busy(false);
+        }
+      };
+      videoBtn.addEventListener('click', exportMp4);
+      pvPng.addEventListener('click', () => pngBtn.click());
+      pvMp4.addEventListener('click', exportMp4);
+
+      // Share intents — prefilled composer text; file attaches on mobile / manual on desktop.
+      const shareText = encodeURIComponent(
+        'Made this poster with shadekit — composable GPU shader animations for every framework.\n\nshade.ikziriv.com',
+      );
+      ($('share-x') as unknown as HTMLAnchorElement).href = `https://twitter.com/intent/post?text=${shareText}`;
+      ($('share-linkedin') as unknown as HTMLAnchorElement).href =
+        `https://www.linkedin.com/feed/?shareActive=true&text=${shareText}`;
+      ($('share-threads') as unknown as HTMLAnchorElement).href =
+        `https://www.threads.net/intent/post?text=${shareText}`;
+
+      shareBtn.addEventListener('click', async () => {
+        busy(true);
+        try {
+          const blob = await renderer.exportPng();
+          const file = new File([blob], filename('png'), { type: 'image/png' });
+          if (navigator.canShare?.({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'shadekit poster' });
+            setStatus('Shared.');
+          } else {
+            downloadBlob(blob, filename('png'));
+            setStatus('No native share here — downloaded the PNG instead.');
+          }
+        } catch (e) {
+          if ((e as Error).name !== 'AbortError') setStatus(`Share failed: ${(e as Error).message}`);
+        } finally {
+          busy(false);
+        }
+      });
+
+      rebuildStyles(styleName);
+      metaDims.textContent = `${format.w} × ${format.h}`;
+      if (!('canShare' in navigator)) shareBtn.hidden = true;
+
+      // Wait for the webfonts before the first draw so canvas text isn't fallback-set.
+      await Promise.all([
+        document.fonts.load('800 40px Inter'),
+        document.fonts.load('400 20px Inter'),
+        document.fonts.load('500 16px "JetBrains Mono"'),
+        document.fonts.ready,
+      ]);
+      renderer.start();
+    </script>
+
+    <style>
+      .brand-page { min-height: 100dvh; }
+      .studio-wrap { padding-top: 8.5rem; padding-bottom: 6rem; }
+
+      .studio-head { max-width: 44rem; margin-bottom: 3rem; }
+      .studio-head h1 {
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin: 1.2rem 0 1rem;
+      }
+      .studio-head p { color: var(--text-dim); max-width: 34rem; margin: 0; }
+      .mute { color: var(--text-mute); }
+
+      .studio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 21rem;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      .stage {
+        margin: 0;
+        position: sticky;
+        top: 7rem;
+      }
+      .stage-frame {
+        height: min(72vh, 46rem);
+        border: 1px solid var(--line-soft);
+        border-radius: var(--r-card);
+        background: rgb(0 0 0 / 30%);
+        overflow: hidden;
+      }
+      .stage-matte {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background-image: radial-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px);
+        background-size: 14px 14px;
+      }
+      .stage-matte.scrollable {
+        display: block;
+        overflow: auto;
+        padding: 1.5rem 0;
+      }
+      .poster-box { position: relative; flex: none; }
+      .scrollable .poster-box { margin: 0 auto; }
+      .poster-box canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        box-shadow: 0 24px 80px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 8%);
+      }
+
+      /* Safe-area guides — DOM only, never drawn into the export. */
+      .safe-area { position: absolute; inset: 0; pointer-events: none; }
+      .safe-area[hidden] { display: none; }
+      .safe-top,
+      .safe-bottom {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        background: rgb(0 0 0 / 38%);
+        border-style: dashed;
+        border-color: rgb(255 255 255 / 30%);
+      }
+      .safe-area[data-fmt='9x16'] .safe-top {
+        display: block;
+        top: 0;
+        height: 14%;
+        border-width: 0 0 1px;
+      }
+      .safe-area[data-fmt='9x16'] .safe-bottom {
+        display: block;
+        bottom: 0;
+        height: 20%;
+        border-width: 1px 0 0;
+      }
+      .safe-top span,
+      .safe-bottom span {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        color: rgb(255 255 255 / 55%);
+      }
+      .safe-top span { bottom: 0.4rem; }
+      .safe-bottom span { top: 0.4rem; }
+      .safe-title {
+        display: none;
+        position: absolute;
+        inset: 8%;
+        border: 1px dashed rgb(255 255 255 / 30%);
+      }
+      .safe-area:not([data-fmt='9x16']) .safe-title { display: block; }
+      .safe-title span {
+        position: absolute;
+        top: -0.55rem;
+        left: 0.6rem;
+        padding: 0 0.35rem;
+        background: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        color: rgb(255 255 255 / 50%);
+      }
+
+      /* Loop indicator — cycles at the selected export length. */
+      .loop-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: rgb(0 0 0 / 35%);
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .loop-bar i {
+        display: block;
+        height: 100%;
+        width: 40%;
+        background: rgb(255 255 255 / 60%);
+        animation: loop-sweep var(--loop-dur, 6s) linear infinite;
+      }
+      @keyframes loop-sweep {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loop-bar { display: none; }
+      }
+
+      .stage-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        align-items: center;
+      }
+      .meta-tools { margin-left: auto; display: flex; gap: 0.5rem; }
+      .chip-rec { color: #f87171; border-color: rgb(248 113 113 / 40%); }
+      .chip-rec[hidden] { display: none; }
+
+      /* Fullscreen preview — same live canvas reparented into a letterbox. */
+      .pv {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        background: rgb(0 0 0 / 92%);
+        backdrop-filter: blur(10px);
+      }
+      .pv[hidden] { display: none; }
+      .pv-chrome {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1.4rem;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .pv-spacer { flex: 1; }
+      .pv-stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .pv-stage.scrollable {
+        display: block;
+        overflow: auto;
+        padding: 1.5rem 0;
+      }
+      .pv-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 1rem 1.4rem 1.4rem;
+        border-top: 1px solid var(--line-soft);
+      }
+      .pv-status {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--text-mute);
+        margin-right: auto;
+      }
+      body.pv-locked { overflow: hidden; }
+
+      .rail { display: flex; flex-direction: column; gap: 1.75rem; }
+      .rail-group { display: flex; flex-direction: column; gap: 0.7rem; }
+      .rail-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      .rail-hint {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--text-mute);
+        line-height: 1.6;
+      }
+      .rail-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line);
+        background: var(--bg-raised);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+        outline: none;
+      }
+      .rail-input:focus-visible { border-color: var(--text-mute); }
+      .media-panel { display: flex; flex-direction: column; gap: 0.7rem; }
+      .media-panel[hidden] { display: none; }
+      .media-thumb {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background: var(--bg-raised);
+      }
+      .media-thumb img {
+        width: 2.4rem;
+        height: 2.4rem;
+        object-fit: cover;
+        border-radius: 0.45rem;
+      }
+      .media-name {
+        flex: 1;
+        min-width: 0;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--text-dim);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .media-remove {
+        all: unset;
+        cursor: pointer;
+        color: var(--text-mute);
+        font-size: 0.7rem;
+        padding: 0.25rem;
+      }
+      .media-remove:hover { color: var(--text); }
+      .media-ctl {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+      }
+      .media-ctl input[type='range'] { flex: 1; accent-color: var(--brand); }
+      .moods { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .chip-btn {
+        cursor: pointer;
+        background: none;
+        font: inherit;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+        text-transform: none;
+        color: var(--text-dim);
+      }
+      .chip-btn[data-active] { color: var(--bg); background: var(--text); border-color: var(--text); }
+      .chip-btn:not([data-active]):hover { color: var(--text); border-color: var(--text-mute); }
+      .style-row, .export-row { display: flex; gap: 0.5rem; align-items: stretch; }
+      .style-row .lib-select, .export-row .lib-select { flex: 1; min-width: 0; }
+      .rail-search input {
+        width: 7.5rem;
+        background: none;
+        border: none;
+        color: var(--text);
+        font: inherit;
+        font-size: 0.8rem;
+        outline: none;
+      }
+      .share-links { display: flex; gap: 1.1rem; }
+      .share-links a {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+      }
+      .share-links a:hover { color: var(--text); }
+
+      @media (max-width: 60rem) {
+        .studio { grid-template-columns: minmax(0, 1fr); }
+        .stage { position: static; }
+        .stage-frame { height: min(60vh, 30rem); }
+        .studio-wrap { padding-top: 6.5rem; }
+        /* ≥16px inputs stop iOS zooming the whole page on focus. */
+        .rail-input,
+        .rail-search input,
+        .lib-select { font-size: 1rem; }
+      }
+
+      @media (max-width: 40rem) {
+        .stage-matte { padding: 1rem; }
+        .stage-matte.scrollable { padding: 1rem 0; }
+        .style-row { flex-wrap: wrap; }
+        .rail-search { flex: 1; min-width: 0; }
+        .rail-search input { width: 100%; min-width: 0; }
+        .meta-tools { margin-left: 0; width: 100%; }
+        .pv-chrome { flex-wrap: wrap; padding: 0.7rem 0.9rem; }
+        .pv-actions { flex-wrap: wrap; gap: 0.6rem; padding: 0.8rem 0.9rem 1.1rem; }
+        .pv-status { width: 100%; margin-right: 0; text-align: center; }
+        .pv-actions .fw-tab { flex: 1; }
+      }
+
+      /* Thumb-sized targets only where there's no pointer precision. */
+      @media (pointer: coarse) {
+        .fw-tab, .chip-btn { padding: 0.7rem 1rem; }
+        .media-remove { padding: 0.6rem; }
+      }
+    </style>
+  </body>
+</html>
